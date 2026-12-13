@@ -22,8 +22,10 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run build
-      - name: Install Playwright browsers (Chromium, Firefox, WebKit)
-        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Install Playwright and browsers (Chromium, Firefox, WebKit)
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium firefox webkit
       - name: Verify production bundle serves cleanly across Chromium, Firefox, and WebKit
         run: |
           node -e "
@@ -32,9 +34,11 @@ jobs:
               const path = await import('node:path');
               const { chromium, firefox, webkit } = await import('playwright');
               const dist = path.resolve('dist');
+              const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.json': 'application/json' };
               const s = http.createServer((req, res) => {
                 let p = path.join(dist, req.url === '/' ? 'index.html' : req.url.split('?')[0]);
                 if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) p = path.join(dist, 'index.html');
+                res.setHeader('Content-Type', mime[path.extname(p)] || 'application/octet-stream');
                 res.end(fs.readFileSync(p));
               });
               await new Promise(r => s.listen(4199, '127.0.0.1', r));
