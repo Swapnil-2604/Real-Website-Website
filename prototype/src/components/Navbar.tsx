@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { X } from 'lucide-react';
 import { prefersReducedMotion } from '../motion/motionTokens';
+import { useFocusTrap } from '../hooks/useFocusTrap';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface NavbarProps {
   ready: boolean;
@@ -22,9 +26,32 @@ const MENU_ITEMS = [
 
 export function Navbar({ ready, onNavigate }: NavbarProps) {
   const [isLightBg, setIsLightBg] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredPreview, setHoveredPreview] = useState(MENU_ITEMS[0].preview);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const crestSpinRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !crestSpinRef.current) return;
+    let extraRotation = 0;
+    const setRot = gsap.quickSetter(crestSpinRef.current, 'rotation', 'deg');
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: document.documentElement,
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate: (self) => {
+          const velocityBoost = Math.min(2.5, Math.max(-2.5, self.getVelocity() / 450));
+          extraRotation += velocityBoost;
+          setRot(extraRotation);
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     const checkTheme = () => {
@@ -38,19 +65,23 @@ export function Navbar({ ready, onNavigate }: NavbarProps) {
         }
       });
       setIsLightBg(activeTheme === 'light');
+      setScrolled(window.scrollY > 40);
     };
 
     checkTheme();
     window.addEventListener('scroll', checkTheme, { passive: true });
-    return () => window.removeEventListener('scroll', checkTheme);
+    window.addEventListener('nav-theme-sync', checkTheme);
+    return () => {
+      window.removeEventListener('scroll', checkTheme);
+      window.removeEventListener('nav-theme-sync', checkTheme);
+    };
   }, []);
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useFocusTrap(menuOpen, drawerRef, closeMenu);
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
 
     if (!prefersReducedMotion() && drawerRef.current) {
       const ctx = gsap.context(() => {
@@ -62,13 +93,8 @@ export function Navbar({ ready, onNavigate }: NavbarProps) {
           ease: 'power3.out',
         });
       }, drawerRef);
-      return () => {
-        window.removeEventListener('keydown', onKey);
-        ctx.revert();
-      };
+      return () => ctx.revert();
     }
-
-    return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
   const handleLink = (id: string) => {
@@ -78,40 +104,48 @@ export function Navbar({ ready, onNavigate }: NavbarProps) {
 
   return (
     <>
-      {/* Persistent ERA-Style Corner Chrome */}
+      {/* Persistent ERA-Style Corner Chrome (Compact Scrolled Backdrop on Mobile) */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-all duration-500 ${
           ready ? 'opacity-100' : 'opacity-0'
-        } ${isLightBg ? 'text-[#1B1D1A]' : 'text-[#F3EFE7]'}`}
+        } ${isLightBg ? 'text-[#1B1D1A]' : 'text-[#F3EFE7]'} ${
+          scrolled
+            ? isLightBg
+              ? 'bg-[#F3EFE7]/92 backdrop-blur-md border-b border-[#D9D3C7]/60 md:bg-transparent md:backdrop-blur-none md:border-b-0'
+              : 'bg-[#1B1D1A]/90 backdrop-blur-md border-b border-[#F3EFE7]/10 md:bg-transparent md:backdrop-blur-none md:border-b-0'
+            : ''
+        }`}
       >
-        <div className="px-5 md:px-10 pt-5 md:pt-7 flex items-start justify-between">
+        <div className="px-5 md:px-10 py-3 md:pt-7 md:pb-0 flex items-center md:items-start justify-between">
           {/* Top-Left: Rotating Circular Emblem + Monogram */}
           <button
             onClick={() => handleLink('hero')}
             aria-label="Monolith & Courtyard Home"
             className="pointer-events-auto relative w-14 h-14 md:w-16 md:h-16 flex items-center justify-center group cursor-pointer"
           >
-            <svg
-              viewBox="0 0 100 100"
-              className="w-full h-full animate-[spin_28s_linear_infinite] motion-reduce:animate-none"
-            >
-              <defs>
-                <path
-                  id="emblemCircle"
-                  d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                />
-              </defs>
-              <text
-                fill="currentColor"
-                fontSize="8.5"
-                fontFamily="IBM Plex Mono, monospace"
-                letterSpacing="2.4"
+            <div ref={crestSpinRef} className="w-full h-full will-change-transform">
+              <svg
+                viewBox="0 0 100 100"
+                className="w-full h-full animate-[spin_28s_linear_infinite] motion-reduce:animate-none"
               >
-                <textPath href="#emblemCircle">
-                  MONOLITH · COURTYARD · 20 ·
-                </textPath>
-              </text>
-            </svg>
+                <defs>
+                  <path
+                    id="emblemCircle"
+                    d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                  />
+                </defs>
+                <text
+                  fill="currentColor"
+                  fontSize="8.5"
+                  fontFamily="IBM Plex Mono, monospace"
+                  letterSpacing="2.4"
+                >
+                  <textPath href="#emblemCircle">
+                    MONOLITH · COURTYARD · 20 ·
+                  </textPath>
+                </text>
+              </svg>
+            </div>
             <span className="absolute font-serif-display text-base md:text-lg">
               M
             </span>
@@ -148,6 +182,9 @@ export function Navbar({ ready, onNavigate }: NavbarProps) {
       {menuOpen && (
         <div
           ref={drawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation menu"
           data-testid="nav-drawer"
           className="fixed inset-0 z-[90] bg-[#1B1D1A] text-[#F3EFE7] flex flex-col justify-between p-6 md:p-12 overflow-y-auto"
         >

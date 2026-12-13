@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import { SafeImage } from './SafeImage';
 
 type GalleryCategory = 'All' | 'Exterior' | 'Interior' | 'Details' | 'Site Plan';
@@ -74,11 +75,14 @@ export function GallerySection() {
   );
 
   const activeItem = lightboxIdx !== null ? items[lightboxIdx] : null;
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const closeLightbox = useCallback(() => setLightboxIdx(null), []);
+
+  useFocusTrap(lightboxIdx !== null, lightboxRef, closeLightbox);
 
   useEffect(() => {
     if (lightboxIdx === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIdx(null);
       if (e.key === 'ArrowRight')
         setLightboxIdx((prev) => (prev !== null ? (prev + 1) % items.length : null));
       if (e.key === 'ArrowLeft')
@@ -96,11 +100,11 @@ export function GallerySection() {
       data-nav-theme="light"
       className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-36 border-t border-[#D9D3C7]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9D3C7] pb-6 mb-14">
           <div>
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-2">
-              08 / Gallery
+              09 / Gallery
             </span>
             <h2 className="font-serif-display text-4xl md:text-6xl tracking-tight uppercase font-normal">
               Architectural <span className="italic normal-case text-[#8C6849]">Folio.</span>
@@ -161,6 +165,10 @@ export function GallerySection() {
       {/* Fullscreen Lightbox */}
       {activeItem && lightboxIdx !== null && (
         <div
+          ref={lightboxRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Gallery image lightbox"
           data-testid="gallery-lightbox"
           className="fixed inset-0 z-[95] bg-[#1B1D1A]/96 backdrop-blur-md flex flex-col justify-between p-6"
           onClick={() => setLightboxIdx(null)}

@@ -27,6 +27,18 @@
     font-family: 'IBM Plex Mono', monospace;
     font-variant-numeric: tabular-nums;
   }
+
+  @media (max-width: 767px) {
+    section[id],
+    footer {
+      scroll-margin-top: 5rem;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-teak);
+    outline-offset: 3px;
+  }
 }
 
 /* Smooth architectural scrollbar */

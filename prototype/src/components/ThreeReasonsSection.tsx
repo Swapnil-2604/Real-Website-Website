@@ -1,4 +1,10 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SafeImage } from './SafeImage';
+import { prefersReducedMotion } from '../motion/motionTokens';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const REASONS = [
   {
@@ -28,19 +34,55 @@ const REASONS = [
 ];
 
 export function ThreeReasonsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !sectionRef.current) return;
+    const ctx = gsap.context(() => {
+      const splitLines = sectionRef.current?.querySelectorAll('.js-split-line');
+      if (splitLines?.length) {
+        gsap.fromTo(
+          splitLines,
+          { yPercent: 108, opacity: 0.01 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.95,
+            stagger: 0.11,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 78%',
+              once: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="reasons"
+      ref={sectionRef}
       data-nav-theme="light"
       className="relative bg-[#F3EFE7] text-[#1B1D1A] py-28 md:py-36 border-t border-[#D9D3C7]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
-        <div className="max-w-4xl mb-16 md:mb-24" data-reveal="line">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
+        <div className="max-w-4xl mb-16 md:mb-24">
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#8C6849] block mb-4">
-            07 / Three Reasons
+            08 / Three Reasons
           </span>
           <h2 className="font-serif-display text-4xl sm:text-6xl md:text-[4.5rem] leading-[0.94] tracking-[-0.02em] uppercase font-normal">
-            Why Monolith <span className="italic normal-case text-[#8C6849]">&amp; Courtyard</span>
+            <span className="block overflow-hidden pb-1">
+              <span className="js-split-line block">Why Monolith</span>
+            </span>
+            <span className="block overflow-hidden pb-1">
+              <span className="js-split-line block italic normal-case text-[#8C6849]">
+                &amp; Courtyard
+              </span>
+            </span>
           </h2>
         </div>
 

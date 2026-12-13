@@ -93,7 +93,7 @@ export function InteractiveMasterplanSection({
       data-nav-theme="light"
       className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-36 border-b border-[#D9D3C7]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         {/* Editorial Lead-In */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12" data-reveal="line">
           <div className="lg:col-span-8">
@@ -504,7 +504,7 @@ export function InteractiveMasterplanSection({
         {/* Bottom Instruction + Comparison Trigger */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs font-mono-tech text-[#5C5B55]">
-            Select any plot (`A-01`–`B-10`) to open its residence dossier &amp; pricing request.
+            Select any plot (A-01–B-10) to open its residence dossier &amp; pricing request.
           </p>
 
           {compareIds.length > 0 && (

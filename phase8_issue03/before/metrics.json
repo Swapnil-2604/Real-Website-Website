@@ -1,0 +1,849 @@
+{
+  "mode": "before",
+  "runs": [
+    {
+      "viewport": "1440x900",
+      "dpr": 1,
+      "consoleErrors": [],
+      "videoPath": "d:\\internship data\\real estate\\website\\phase8_issue03\\before\\before_1440x900.webm",
+      "steps": [
+        {
+          "label": "p76",
+          "scrollY": 1684,
+          "storyTop": 1372,
+          "overflowX": false,
+          "yRange": [
+            840,
+            899
+          ],
+          "total": 62280,
+          "darkCount": 34367,
+          "whiteCount": 0,
+          "darkPct": 55.18,
+          "whitePct": 0
+        },
+        {
+          "label": "p84",
+          "scrollY": 1825,
+          "storyTop": 1231,
+          "overflowX": false,
+          "yRange": [
+            840,
+            899
+          ],
+          "total": 62280,
+          "darkCount": 15830,
+          "whiteCount": 0,
+          "darkPct": 25.42,
+          "whitePct": 0
+        },
+        {
+          "label": "p92",
+          "scrollY": 1997,
+          "storyTop": 1059,
+          "overflowX": false,
+          "yRange": [
+            840,
+            899
+          ],
+          "total": 62280,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        },
+        {
+          "label": "p98",
+          "scrollY": 2187,
+          "storyTop": 869,
+          "overflowX": false,
+          "yRange": [
+            829,
+            899
+          ],
+          "total": 73698,
+          "darkCount": 29524,
+          "whiteCount": 0,
+          "darkPct": 40.06,
+          "whitePct": 0
+        },
+        {
+          "label": "p100",
+          "scrollY": 2146,
+          "storyTop": 910,
+          "overflowX": false,
+          "yRange": [
+            840,
+            899
+          ],
+          "total": 62280,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        },
+        {
+          "label": "story_1",
+          "scrollY": 2238,
+          "storyTop": 818,
+          "overflowX": false,
+          "yRange": [
+            778,
+            873
+          ],
+          "total": 99648,
+          "darkCount": 30660,
+          "whiteCount": 0,
+          "darkPct": 30.77,
+          "whitePct": 0
+        },
+        {
+          "label": "story_2",
+          "scrollY": 2301,
+          "storyTop": 755,
+          "overflowX": false,
+          "yRange": [
+            715,
+            810
+          ],
+          "total": 99648,
+          "darkCount": 30660,
+          "whiteCount": 0,
+          "darkPct": 30.77,
+          "whitePct": 0
+        },
+        {
+          "label": "reverse_p92",
+          "scrollY": 1956,
+          "storyTop": 1100,
+          "overflowX": false,
+          "yRange": [
+            840,
+            899
+          ],
+          "total": 62280,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        }
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "dpr": 1.25,
+      "consoleErrors": [],
+      "videoPath": null,
+      "steps": [
+        {
+          "label": "p76",
+          "scrollY": 1835,
+          "storyTop": 1221,
+          "overflowX": false,
+          "yRange": [
+            1050,
+            1123
+          ],
+          "total": 95978,
+          "darkCount": 43549,
+          "whiteCount": 0,
+          "darkPct": 45.37,
+          "whitePct": 0
+        },
+        {
+          "label": "p84",
+          "scrollY": 1781,
+          "storyTop": 1275,
+          "overflowX": false,
+          "yRange": [
+            1050,
+            1123
+          ],
+          "total": 95978,
+          "darkCount": 37503,
+          "whiteCount": 0,
+          "darkPct": 39.07,
+          "whitePct": 0
+        },
+        {
+          "label": "p92",
+          "scrollY": 2104,
+          "storyTop": 952,
+          "overflowX": false,
+          "yRange": [
+            1050,
+            1123
+          ],
+          "total": 95978,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        },
+        {
+          "label": "p98",
+          "scrollY": 2126,
+          "storyTop": 930,
+          "overflowX": false,
+          "yRange": [
+            1050,
+            1123
+          ],
+          "total": 95978,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        },
+        {
+          "label": "p100",
+          "scrollY": 2181,
+          "storyTop": 875,
+          "overflowX": false,
+          "yRange": [
+            1043,
+            1123
+          ],
+          "total": 105057,
+          "darkCount": 38442,
+          "whiteCount": 0,
+          "darkPct": 36.59,
+          "whitePct": 0
+        },
+        {
+          "label": "story_1",
+          "scrollY": 2213,
+          "storyTop": 843,
+          "overflowX": false,
+          "yRange": [
+            1003,
+            1122
+          ],
+          "total": 155640,
+          "darkCount": 48153,
+          "whiteCount": 0,
+          "darkPct": 30.94,
+          "whitePct": 0
+        },
+        {
+          "label": "story_2",
+          "scrollY": 2422,
+          "storyTop": 634,
+          "overflowX": false,
+          "yRange": [
+            742,
+            861
+          ],
+          "total": 155640,
+          "darkCount": 48153,
+          "whiteCount": 0,
+          "darkPct": 30.94,
+          "whitePct": 0
+        },
+        {
+          "label": "reverse_p92",
+          "scrollY": 2060,
+          "storyTop": 996,
+          "overflowX": false,
+          "yRange": [
+            1050,
+            1123
+          ],
+          "total": 95978,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        }
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "dpr": 1.5,
+      "consoleErrors": [],
+      "videoPath": null,
+      "steps": [
+        {
+          "label": "p76",
+          "scrollY": 1592,
+          "storyTop": 1464,
+          "overflowX": false,
+          "yRange": [
+            1260,
+            1348
+          ],
+          "total": 138484,
+          "darkCount": 78516,
+          "whiteCount": 0,
+          "darkPct": 56.7,
+          "whitePct": 0
+        },
+        {
+          "label": "p84",
+          "scrollY": 1787,
+          "storyTop": 1269,
+          "overflowX": false,
+          "yRange": [
+            1260,
+            1348
+          ],
+          "total": 138484,
+          "darkCount": 50774,
+          "whiteCount": 0,
+          "darkPct": 36.66,
+          "whitePct": 0
+        },
+        {
+          "label": "p92",
+          "scrollY": 1953,
+          "storyTop": 1103,
+          "overflowX": false,
+          "yRange": [
+            1260,
+            1348
+          ],
+          "total": 138484,
+          "darkCount": 3112,
+          "whiteCount": 0,
+          "darkPct": 2.25,
+          "whitePct": 0
+        },
+        {
+          "label": "p98",
+          "scrollY": 2092,
+          "storyTop": 964,
+          "overflowX": false,
+          "yRange": [
+            1260,
+            1348
+          ],
+          "total": 138484,
+          "darkCount": 1556,
+          "whiteCount": 0,
+          "darkPct": 1.12,
+          "whitePct": 0
+        },
+        {
+          "label": "p100",
+          "scrollY": 2191,
+          "storyTop": 865,
+          "overflowX": false,
+          "yRange": [
+            1237,
+            1348
+          ],
+          "total": 174272,
+          "darkCount": 69320,
+          "whiteCount": 0,
+          "darkPct": 39.78,
+          "whitePct": 0
+        },
+        {
+          "label": "story_1",
+          "scrollY": 2197,
+          "storyTop": 859,
+          "overflowX": false,
+          "yRange": [
+            1228,
+            1348
+          ],
+          "total": 188276,
+          "darkCount": 69541,
+          "whiteCount": 0,
+          "darkPct": 36.94,
+          "whitePct": 0
+        },
+        {
+          "label": "story_2",
+          "scrollY": 2424,
+          "storyTop": 632,
+          "overflowX": false,
+          "yRange": [
+            888,
+            1030
+          ],
+          "total": 222508,
+          "darkCount": 69541,
+          "whiteCount": 0,
+          "darkPct": 31.25,
+          "whitePct": 0
+        },
+        {
+          "label": "reverse_p92",
+          "scrollY": 1811,
+          "storyTop": 1245,
+          "overflowX": false,
+          "yRange": [
+            1260,
+            1348
+          ],
+          "total": 138484,
+          "darkCount": 26898,
+          "whiteCount": 0,
+          "darkPct": 19.42,
+          "whitePct": 0
+        }
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "dpr": 2,
+      "consoleErrors": [],
+      "videoPath": null,
+      "steps": [
+        {
+          "label": "p76",
+          "scrollY": 1728,
+          "storyTop": 1328,
+          "overflowX": false,
+          "yRange": [
+            1680,
+            1798
+          ],
+          "total": 246806,
+          "darkCount": 140368,
+          "whiteCount": 0,
+          "darkPct": 56.87,
+          "whitePct": 0
+        },
+        {
+          "label": "p84",
+          "scrollY": 1839,
+          "storyTop": 1217,
+          "overflowX": false,
+          "yRange": [
+            1680,
+            1798
+          ],
+          "total": 246806,
+          "darkCount": 46137,
+          "whiteCount": 0,
+          "darkPct": 18.69,
+          "whitePct": 0
+        },
+        {
+          "label": "p92",
+          "scrollY": 2030,
+          "storyTop": 1026,
+          "overflowX": false,
+          "yRange": [
+            1680,
+            1798
+          ],
+          "total": 246806,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        },
+        {
+          "label": "p98",
+          "scrollY": 2142,
+          "storyTop": 914,
+          "overflowX": false,
+          "yRange": [
+            1680,
+            1798
+          ],
+          "total": 246806,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        },
+        {
+          "label": "p100",
+          "scrollY": 2153,
+          "storyTop": 903,
+          "overflowX": false,
+          "yRange": [
+            1680,
+            1798
+          ],
+          "total": 246806,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        },
+        {
+          "label": "story_1",
+          "scrollY": 2223,
+          "storyTop": 833,
+          "overflowX": false,
+          "yRange": [
+            1586,
+            1776
+          ],
+          "total": 396134,
+          "darkCount": 124100,
+          "whiteCount": 0,
+          "darkPct": 31.33,
+          "whitePct": 0
+        },
+        {
+          "label": "story_2",
+          "scrollY": 2390,
+          "storyTop": 666,
+          "overflowX": false,
+          "yRange": [
+            1252,
+            1442
+          ],
+          "total": 396134,
+          "darkCount": 124100,
+          "whiteCount": 0,
+          "darkPct": 31.33,
+          "whitePct": 0
+        },
+        {
+          "label": "reverse_p92",
+          "scrollY": 2009,
+          "storyTop": 1047,
+          "overflowX": false,
+          "yRange": [
+            1680,
+            1798
+          ],
+          "total": 246806,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        }
+      ]
+    },
+    {
+      "viewport": "1024x768",
+      "dpr": 1,
+      "consoleErrors": [],
+      "videoPath": null,
+      "steps": [
+        {
+          "label": "p76",
+          "scrollY": 1460,
+          "storyTop": 1147,
+          "overflowX": false,
+          "yRange": [
+            708,
+            767
+          ],
+          "total": 44280,
+          "darkCount": 27135,
+          "whiteCount": 0,
+          "darkPct": 61.28,
+          "whitePct": 0
+        },
+        {
+          "label": "p84",
+          "scrollY": 1521,
+          "storyTop": 1086,
+          "overflowX": false,
+          "yRange": [
+            708,
+            767
+          ],
+          "total": 44280,
+          "darkCount": 18948,
+          "whiteCount": 0,
+          "darkPct": 42.79,
+          "whitePct": 0
+        },
+        {
+          "label": "p92",
+          "scrollY": 1639,
+          "storyTop": 968,
+          "overflowX": false,
+          "yRange": [
+            708,
+            767
+          ],
+          "total": 44280,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        },
+        {
+          "label": "p98",
+          "scrollY": 1748,
+          "storyTop": 859,
+          "overflowX": false,
+          "yRange": [
+            708,
+            767
+          ],
+          "total": 44280,
+          "darkCount": 738,
+          "whiteCount": 0,
+          "darkPct": 1.67,
+          "whitePct": 0
+        },
+        {
+          "label": "p100",
+          "scrollY": 1808,
+          "storyTop": 799,
+          "overflowX": false,
+          "yRange": [
+            708,
+            767
+          ],
+          "total": 44280,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        },
+        {
+          "label": "story_1",
+          "scrollY": 1956,
+          "storyTop": 651,
+          "overflowX": false,
+          "yRange": [
+            611,
+            706
+          ],
+          "total": 70848,
+          "darkCount": 21878,
+          "whiteCount": 0,
+          "darkPct": 30.88,
+          "whitePct": 0
+        },
+        {
+          "label": "story_2",
+          "scrollY": 2079,
+          "storyTop": 528,
+          "overflowX": false,
+          "yRange": [
+            488,
+            583
+          ],
+          "total": 70848,
+          "darkCount": 21878,
+          "whiteCount": 0,
+          "darkPct": 30.88,
+          "whitePct": 0
+        },
+        {
+          "label": "reverse_p92",
+          "scrollY": 1449,
+          "storyTop": 1158,
+          "overflowX": false,
+          "yRange": [
+            708,
+            767
+          ],
+          "total": 44280,
+          "darkCount": 25315,
+          "whiteCount": 0,
+          "darkPct": 57.17,
+          "whitePct": 0
+        }
+      ]
+    },
+    {
+      "viewport": "768x1024",
+      "dpr": 1,
+      "consoleErrors": [],
+      "videoPath": null,
+      "steps": [
+        {
+          "label": "hero_bottom",
+          "scrollY": 0,
+          "storyTop": 1020,
+          "overflowX": false,
+          "yRange": [
+            964,
+            1023
+          ],
+          "total": 33240,
+          "darkCount": 14533,
+          "whiteCount": 0,
+          "darkPct": 43.72,
+          "whitePct": 0
+        },
+        {
+          "label": "seam_mid",
+          "scrollY": 820,
+          "storyTop": 200,
+          "overflowX": false,
+          "yRange": [
+            160,
+            255
+          ],
+          "total": 53184,
+          "darkCount": 24165,
+          "whiteCount": 0,
+          "darkPct": 45.44,
+          "whitePct": 0
+        },
+        {
+          "label": "story_1",
+          "scrollY": 1019,
+          "storyTop": 1,
+          "overflowX": false,
+          "yRange": [
+            0,
+            56
+          ],
+          "total": 31578,
+          "darkCount": 15358,
+          "whiteCount": 0,
+          "darkPct": 48.64,
+          "whitePct": 0
+        },
+        {
+          "label": "story_2",
+          "scrollY": 1097,
+          "storyTop": -77,
+          "overflowX": false,
+          "yRange": [
+            0,
+            0
+          ],
+          "total": 554,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        }
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "dpr": 1,
+      "consoleErrors": [],
+      "videoPath": "d:\\internship data\\real estate\\website\\phase8_issue03\\before\\before_390x844.webm",
+      "steps": [
+        {
+          "label": "hero_bottom",
+          "scrollY": 0,
+          "storyTop": 840,
+          "overflowX": false,
+          "yRange": [
+            784,
+            843
+          ],
+          "total": 16920,
+          "darkCount": 8062,
+          "whiteCount": 0,
+          "darkPct": 47.65,
+          "whitePct": 0
+        },
+        {
+          "label": "seam_mid",
+          "scrollY": 516,
+          "storyTop": 324,
+          "overflowX": false,
+          "yRange": [
+            284,
+            379
+          ],
+          "total": 27072,
+          "darkCount": 9290,
+          "whiteCount": 0,
+          "darkPct": 34.32,
+          "whitePct": 0
+        },
+        {
+          "label": "story_1",
+          "scrollY": 868,
+          "storyTop": -28,
+          "overflowX": false,
+          "yRange": [
+            0,
+            27
+          ],
+          "total": 7896,
+          "darkCount": 287,
+          "whiteCount": 0,
+          "darkPct": 3.63,
+          "whitePct": 0
+        },
+        {
+          "label": "story_2",
+          "scrollY": 1047,
+          "storyTop": -207,
+          "overflowX": false,
+          "yRange": [
+            0,
+            0
+          ],
+          "total": 282,
+          "darkCount": 282,
+          "whiteCount": 0,
+          "darkPct": 100,
+          "whitePct": 0
+        }
+      ]
+    },
+    {
+      "viewport": "360x800",
+      "dpr": 1,
+      "consoleErrors": [],
+      "videoPath": null,
+      "steps": [
+        {
+          "label": "hero_bottom",
+          "scrollY": 0,
+          "storyTop": 796,
+          "overflowX": false,
+          "yRange": [
+            740,
+            799
+          ],
+          "total": 15600,
+          "darkCount": 7191,
+          "whiteCount": 0,
+          "darkPct": 46.1,
+          "whitePct": 0
+        },
+        {
+          "label": "seam_mid",
+          "scrollY": 484,
+          "storyTop": 312,
+          "overflowX": false,
+          "yRange": [
+            272,
+            367
+          ],
+          "total": 24960,
+          "darkCount": 8598,
+          "whiteCount": 0,
+          "darkPct": 34.45,
+          "whitePct": 0
+        },
+        {
+          "label": "story_1",
+          "scrollY": 698,
+          "storyTop": 98,
+          "overflowX": false,
+          "yRange": [
+            58,
+            153
+          ],
+          "total": 24960,
+          "darkCount": 6158,
+          "whiteCount": 0,
+          "darkPct": 24.67,
+          "whitePct": 0
+        },
+        {
+          "label": "story_2",
+          "scrollY": 841,
+          "storyTop": -45,
+          "overflowX": false,
+          "yRange": [
+            0,
+            10
+          ],
+          "total": 2860,
+          "darkCount": 0,
+          "whiteCount": 0,
+          "darkPct": 0,
+          "whitePct": 0
+        }
+      ]
+    }
+  ]
+}

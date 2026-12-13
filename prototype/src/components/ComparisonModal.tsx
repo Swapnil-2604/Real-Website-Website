@@ -1,5 +1,7 @@
+import { useRef } from 'react';
 import type { Residence } from '../data/residences';
 import { Trash2, X } from 'lucide-react';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface ComparisonModalProps {
   open: boolean;
@@ -16,14 +18,21 @@ export function ComparisonModal({
   onRemove,
   onRequestPricing,
 }: ComparisonModalProps) {
+  const modalRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(open && units.length > 0, modalRef, onClose);
+
   if (!open || units.length === 0) return null;
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Compare selected duplexes"
       className="fixed inset-0 z-[85] flex items-center justify-center p-4 bg-[#1B1D1A]/60 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
+        ref={modalRef}
         className="w-full max-w-4xl bg-[#F3EFE7] text-[#1B1D1A] rounded-2xl border border-[#D9D3C7] overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >

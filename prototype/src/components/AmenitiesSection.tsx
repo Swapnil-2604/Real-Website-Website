@@ -1,22 +1,61 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SafeImage } from './SafeImage';
+import { prefersReducedMotion } from '../motion/motionTokens';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function AmenitiesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !sectionRef.current) return;
+    const ctx = gsap.context(() => {
+      const splitLines = sectionRef.current?.querySelectorAll('.js-split-line');
+      if (splitLines?.length) {
+        gsap.fromTo(
+          splitLines,
+          { yPercent: 108, opacity: 0.01 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.95,
+            stagger: 0.11,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 78%',
+              once: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="community"
+      ref={sectionRef}
       data-nav-theme="light"
       className="relative bg-[#F3EFE7] text-[#1B1D1A] py-28 md:py-40 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         {/* ERA "The Concept" Centered Monumental Uppercase Thesis */}
-        <div className="max-w-4xl mx-auto text-center" data-reveal="line">
+        <div className="max-w-4xl mx-auto text-center">
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#5C5B55] block mb-6">
             03 / Community Experience
           </span>
           <h2 className="font-serif-display text-4xl sm:text-6xl md:text-[4.25rem] leading-[0.98] tracking-[-0.02em] uppercase font-normal">
-            Designed as a community,{' '}
-            <span className="italic normal-case text-[#8C6849]">
-              not just a collection of homes.
+            <span className="block overflow-hidden pb-1">
+              <span className="js-split-line block">Designed as a community,</span>
+            </span>
+            <span className="block overflow-hidden pb-1">
+              <span className="js-split-line block italic normal-case text-[#8C6849]">
+                not just a collection of homes.
+              </span>
             </span>
           </h2>
           <p className="mt-8 text-sm md:text-base text-[#5C5B55] max-w-lg mx-auto leading-relaxed">

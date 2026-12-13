@@ -1,9 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { ZoomIn, X } from 'lucide-react';
 import { SAMPLE_FLOOR_PLAN_ROOMS } from '../data/residences';
+import { PROJECT_DATA } from '../data/projectData';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import { SafeImage } from './SafeImage';
 
 export function FloorPlanExplorerSection() {
   const [level, setLevel] = useState<'Ground Floor' | 'First Floor'>('Ground Floor');
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const zoomModalRef = useRef<HTMLDivElement>(null);
+  const closeZoom = useCallback(() => setZoomOpen(false), []);
+
+  useFocusTrap(zoomOpen, zoomModalRef, closeZoom);
 
   const rooms = useMemo(
     () => SAMPLE_FLOOR_PLAN_ROOMS.filter((r) => r.level === level),
@@ -29,11 +37,11 @@ export function FloorPlanExplorerSection() {
       data-nav-theme="light"
       className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-32 border-b border-[#D9D3C7]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9D3C7] pb-6 mb-12" data-reveal="line">
           <div>
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-2">
-              05 / Living Spaces
+              07 / Living Spaces
             </span>
             <h2 className="font-serif-display text-4xl md:text-6xl tracking-tight font-normal">
               Two Levels of{' '}
@@ -43,8 +51,20 @@ export function FloorPlanExplorerSection() {
 
           <div className="flex flex-wrap items-center gap-6">
             <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#5C5B55]">
-              Schematic Prototype · Pending Client CAD
+              {PROJECT_DATA.floorPlans.status === 'illustrative'
+                ? 'Illustrative Prototype · Pending Client CAD'
+                : 'Verified CAD Plan'}
             </span>
+            <button
+              type="button"
+              data-testid="floor-zoom-open"
+              onClick={() => setZoomOpen(true)}
+              aria-label={`Inspect ${level} schematic plan`}
+              className="inline-flex items-center gap-1.5 text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#8C6849] hover:text-[#1B1D1A] transition-colors cursor-pointer"
+            >
+              <ZoomIn className="w-3.5 h-3.5" />
+              <span>Inspect Plan</span>
+            </button>
             <div className="flex gap-5">
               {(['Ground Floor', 'First Floor'] as const).map((lvl) => (
                 <button
@@ -157,7 +177,7 @@ export function FloorPlanExplorerSection() {
                     />
                     <text
                       x="260"
-                      y="388"
+                      y="424"
                       textAnchor="middle"
                       fill="#5C5B55"
                       fontSize="11"
@@ -295,6 +315,53 @@ export function FloorPlanExplorerSection() {
           </div>
         </div>
       </div>
+
+      {zoomOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${level} detailed plan inspection`}
+          data-testid="floor-zoom-modal"
+          className="fixed inset-0 z-[90] bg-[#1B1D1A]/90 backdrop-blur-sm flex items-center justify-center p-4 md:p-10"
+          onClick={() => setZoomOpen(false)}
+        >
+          <div
+            ref={zoomModalRef}
+            className="w-full max-w-5xl bg-[#F3EFE7] text-[#1B1D1A] border border-[#D9D3C7] p-6 md:p-8 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#D9D3C7] pb-4">
+              <div>
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#8C6849] block">
+                  {level} · {PROJECT_DATA.floorPlans.status}
+                </span>
+                <h3 className="font-serif-display text-2xl md:text-3xl">
+                  Detailed Plan Inspection (Row A &amp; Row B)
+                </h3>
+              </div>
+              <button
+                type="button"
+                data-testid="floor-zoom-close"
+                onClick={() => setZoomOpen(false)}
+                aria-label="Close plan inspection"
+                className="p-2 border border-[#D9D3C7] hover:bg-[#1B1D1A] hover:text-[#F3EFE7] transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-xs text-[#5C5B55]">{PROJECT_DATA.floorPlans.disclosure}</p>
+            <div className="aspect-[16/10] bg-[#E8E3D9] border border-[#D9D3C7] flex items-center justify-center p-4">
+              <div className="text-center space-y-2">
+                <p className="font-serif-display text-2xl">{level} — {activeRoom.name}</p>
+                <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8C6849]">
+                  {activeRoom.sampleDimensions}
+                </p>
+                <p className="text-xs text-[#5C5B55] max-w-md mx-auto">{activeRoom.description}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
