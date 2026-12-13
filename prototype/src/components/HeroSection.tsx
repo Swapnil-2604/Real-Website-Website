@@ -6,6 +6,12 @@ import { prefersReducedMotion } from '../motion/motionTokens';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Tunable Issue 01 & Hero constants
+const HERO_END = '+=190%';
+const ARCH_INITIAL_CLIP = 'inset(88% 43% 0% 43% round 999px 999px 0 0)';
+const ARCH_FINAL_CLIP = 'inset(0% 0% 0% 0% round 0px)';
+const PORTAL_REVEAL_AT = 0.76;
+
 interface HeroSectionProps {
   ready: boolean;
   onExploreMasterplan: () => void;
@@ -34,19 +40,20 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
     const ctx = gsap.context(() => {
       // 1A. Closed at 0% scroll — pure full-bleed Basalt architectural title stage
       gsap.set(archPortalRef.current, {
-        clipPath: 'inset(48% 49% 48% 49% round 999px 999px 0px 0px)',
-        opacity: 0,
-        scale: 0.92,
+        clipPath: ARCH_INITIAL_CLIP,
+        autoAlpha: 0,
+        scale: 0.96,
       });
       gsap.set(portalOutRef.current, {
         clipPath: 'circle(0% at 50% 108%)',
+        autoAlpha: 0,
       });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=190%',
+          end: HERO_END,
           pin: true,
           scrub: 1.1,
           anticipatePin: 1,
@@ -70,51 +77,51 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
         },
       });
 
-      // 0.00 -> 0.24: Title Exit + Flanking Label Split (zero overlap with arch)
+      // 0.00 -> 0.18: Title Exit + Flanking Label Split (autoAlpha prevents bleed-through)
       tl.fromTo(
         heroTitleGroupRef.current,
-        { yPercent: 0, opacity: 1 },
-        { yPercent: -45, opacity: 0, duration: 0.2, ease: 'power2.inOut' },
+        { yPercent: 0, autoAlpha: 1 },
+        { yPercent: -45, autoAlpha: 0, duration: 0.16, ease: 'power2.inOut' },
         0
       )
         .fromTo(
           heroScrollCueRef.current,
-          { opacity: 1, y: 0 },
-          { opacity: 0, y: 16, duration: 0.14, ease: 'power2.in' },
+          { autoAlpha: 1, y: 0 },
+          { autoAlpha: 0, y: 16, duration: 0.12, ease: 'power2.in' },
           0
         )
         .fromTo(
           heroLeftLabelRef.current,
-          { x: 0, opacity: 1 },
-          { x: -48, opacity: 0.35, duration: 0.24, ease: 'power2.out' },
+          { x: 0, autoAlpha: 1 },
+          { x: -48, autoAlpha: 0, duration: 0.18, ease: 'power2.out' },
           0
         )
         .fromTo(
           heroRightLabelRef.current,
-          { x: 0, opacity: 1 },
-          { x: 48, opacity: 0.35, duration: 0.24, ease: 'power2.out' },
+          { x: 0, autoAlpha: 1 },
+          { x: 48, autoAlpha: 0, duration: 0.18, ease: 'power2.out' },
           0
         )
-        // 0.14 -> 0.46: Tall Central Arch Portal Opens to Full-Bleed Elevation
+        // 0.06 -> 0.44: Smooth Bottom-Center Arch Portal Emergence to Full-Bleed
         .fromTo(
           archPortalRef.current,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.06, ease: 'none' },
-          0.14
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.06, ease: 'none' },
+          0.06
         )
         .fromTo(
           archPortalRef.current,
           {
-            clipPath: 'inset(32% 36% 12% 36% round 999px 999px 0px 0px)',
-            scale: 0.92,
+            clipPath: ARCH_INITIAL_CLIP,
+            scale: 0.96,
           },
           {
-            clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',
+            clipPath: ARCH_FINAL_CLIP,
             scale: 1,
-            duration: 0.32,
+            duration: 0.38,
             ease: 'power2.inOut',
           },
-          0.14
+          0.06
         )
         .fromTo(
           heroMediaRef.current,
@@ -151,18 +158,18 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
           { opacity: 0, duration: 0.08, ease: 'none' },
           0.68
         )
-        // 0.76 -> 1.00: Populated Rising Travertine Portal Dome (inner copy permanently opacity: 1)
+        // PORTAL_REVEAL_AT -> 1.00: Populated Rising Travertine Portal Dome (hidden until PORTAL_REVEAL_AT)
         .fromTo(
           portalOutRef.current,
-          { clipPath: 'circle(0% at 50% 108%)' },
-          { clipPath: 'circle(135% at 50% 50%)', duration: 0.24, ease: 'power2.inOut' },
-          0.76
+          { autoAlpha: 0, clipPath: 'circle(0% at 50% 108%)' },
+          { autoAlpha: 1, clipPath: 'circle(135% at 50% 50%)', duration: 0.24, ease: 'power2.inOut' },
+          PORTAL_REVEAL_AT
         )
         .fromTo(
           portalInnerRef.current,
           { y: 32 },
           { y: 0, duration: 0.18, ease: 'power2.out' },
-          0.78
+          PORTAL_REVEAL_AT + 0.02
         );
     }, sectionRef);
 
@@ -180,8 +187,8 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
       {/* Subtle Architectural Hairline Perimeter Frame */}
       <div className="pointer-events-none absolute inset-4 md:inset-7 border border-[#F3EFE7]/12 z-20" />
 
-      {/* Desktop Initial Full-Bleed Basalt Architectural Title Stage */}
-      <div className="hidden lg:flex relative z-30 h-full max-w-[1440px] mx-auto px-10 flex-col items-center justify-center pointer-events-none">
+      {/* Desktop Initial Full-Bleed Basalt Architectural Title Stage (z-10, below archPortal z-20) */}
+      <div className="hidden lg:flex relative z-10 h-full max-w-[1440px] mx-auto px-10 flex-col items-center justify-center pointer-events-none">
         <div ref={heroTitleGroupRef} className="w-full grid grid-cols-12 items-center">
           <span
             ref={heroLeftLabelRef}
@@ -220,10 +227,10 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Arch Portal Media Layer (Desktop Scrubbed Reveal | Mobile Full-Bleed) */}
+      {/* Arch Portal Media Layer (z-20 above title stage z-10 | Mobile Full-Bleed) */}
       <div
         ref={archPortalRef}
-        className="absolute inset-0 z-10 overflow-hidden bg-[#1B1D1A] will-change-[clip-path,transform,opacity]"
+        className="absolute inset-0 z-20 overflow-hidden bg-[#1B1D1A] will-change-[clip-path,transform,opacity]"
       >
         <div ref={heroMediaRef} className="absolute inset-0 will-change-transform">
           <div
