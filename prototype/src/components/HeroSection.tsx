@@ -80,12 +80,11 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
           scrub: 1.1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onUpdate: (self) => {
+          onUpdate: () => {
             const heroEl = sectionRef.current;
             if (!heroEl) return;
-            const nextTheme = self.progress >= 0.84 ? 'light' : 'dark';
-            if (heroEl.getAttribute('data-nav-theme') !== nextTheme) {
-              heroEl.setAttribute('data-nav-theme', nextTheme);
+            if (heroEl.getAttribute('data-nav-theme') !== 'dark') {
+              heroEl.setAttribute('data-nav-theme', 'dark');
               window.dispatchEvent(new CustomEvent('nav-theme-sync'));
             }
           },
@@ -405,13 +404,13 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
           </button>
         </div>
 
-        {/* Pinned Travertine Floating Editorial Card (Visible & static in reduced-motion) */}
+        {/* Pinned Basalt Floating Editorial Card (Visible & static in reduced-motion) */}
         <div
           ref={floatingCardRef}
           data-testid="hero-editorial-card"
           className={`${
             reducedMotion ? 'block opacity-100 visible' : 'hidden lg:block invisible opacity-0'
-          } absolute left-5 right-5 sm:right-auto sm:left-6 md:left-14 xl:left-24 bottom-24 z-30 bg-[#F3EFE7]/95 backdrop-blur-md text-[#1B1D1A] border border-[#1B1D1A]/15 p-5 md:p-8 max-w-md shadow-2xl pointer-events-none`}
+          } absolute left-5 right-5 sm:right-auto sm:left-6 md:left-14 xl:left-24 bottom-24 z-30 bg-[#1B1D1A]/90 backdrop-blur-md text-[#F3EFE7] border border-[#F3EFE7]/15 p-5 md:p-8 max-w-md shadow-2xl pointer-events-none`}
         >
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#8C6849] block mb-2">
             Architectural Rhythm
@@ -419,7 +418,7 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
           <h3 className="font-serif-display text-2xl md:text-4xl leading-[1.02] font-normal">
             Stone, Timber &amp; Private Courtyards
           </h3>
-          <p className="mt-2.5 text-xs md:text-sm text-[#5C5B55] leading-relaxed">
+          <p className="mt-2.5 text-xs md:text-sm text-[#F3EFE7]/75 leading-relaxed">
             Sangamner grey-brown stone cladding, warm teak timber louvers, frameless glass
             balcony railings, and private ground-level entrances across 20 contemporary duplex
             residences.
@@ -442,19 +441,19 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
 
       </div>
 
-      {/* PORTAL_REVEAL_AT -> 1.00: Populated Rising Travertine Portal Dome */}
+      {/* PORTAL_REVEAL_AT -> 1.00: Populated Rising Basalt Portal Dome */}
       <div
         ref={portalOutRef}
         aria-hidden="true"
         style={{ clipPath: PORTAL_INITIAL_CLIP, visibility: 'hidden' }}
-        className="hidden lg:flex absolute -inset-[2px] bg-[#F3EFE7] z-40 items-center justify-center pointer-events-none"
+        className="hidden lg:flex absolute -inset-[2px] bg-[#1B1D1A] z-40 items-center justify-center pointer-events-none"
       >
         <div ref={portalInnerRef} className="max-w-2xl px-6 text-center">
           <span className="font-mono-tech text-[11px] tracking-[0.24em] uppercase text-[#8C6849] block mb-4">
             20 Private Duplex Residences
           </span>
-          <p className="font-serif-display text-4xl md:text-6xl text-[#1B1D1A] leading-[1.08] font-normal">
-            Crafted in Stone, <span className="italic text-[#8C6849]">Teak &amp; Light</span>
+          <p className="font-serif-display text-4xl md:text-6xl text-[#F3EFE7] leading-[1.08] font-normal">
+            Crafted in Stone, <span className="italic text-[#D6B899]">Teak &amp; Light</span>
           </p>
           <div className="w-14 h-px bg-[#8C6849]/50 mx-auto mt-6" />
         </div>
