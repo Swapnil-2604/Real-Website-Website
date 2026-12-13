@@ -37,11 +37,11 @@ export function FloorPlanExplorerSection() {
       data-nav-theme="light"
       className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-32 border-b border-[#D9D3C7]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9D3C7] pb-6 mb-12" data-reveal="line">
           <div>
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-2">
-              05 / Living Spaces
+              07 / Living Spaces
             </span>
             <h2 className="font-serif-display text-4xl md:text-6xl tracking-tight font-normal">
               Two Levels of{' '}

@@ -15,8 +15,14 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
   const [mood, setMood] = useState<'day' | 'evening'>('day');
   const sectionRef = useRef<HTMLElement>(null);
   const archRef = useRef<HTMLDivElement>(null);
+  const mediaPlaneRef = useRef<HTMLDivElement>(null);
   const titleWrapRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const editorialCardRef = useRef<HTMLDivElement>(null);
+  const cardHeadingRef = useRef<HTMLHeadingElement>(null);
+  const cardBodyRef = useRef<HTMLParagraphElement>(null);
+  const actionPillRef = useRef<HTMLButtonElement>(null);
+  const portalOutRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!ready || prefersReducedMotion()) return;
@@ -24,21 +30,37 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
     if (!isDesktop || !sectionRef.current || !archRef.current) return;
 
     const ctx = gsap.context(() => {
-      // ERA-style pinned expanding arch portal on scroll
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=1100',
+          end: '+=190%',
           pin: true,
-          scrub: 0.85,
+          scrub: 1.1,
+          anticipatePin: 1,
           invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (!sectionRef.current) return;
+            const nextTheme = self.progress >= 0.85 ? 'light' : 'dark';
+            if (sectionRef.current.dataset.navTheme !== nextTheme) {
+              sectionRef.current.dataset.navTheme = nextTheme;
+              window.dispatchEvent(new Event('nav-theme-sync'));
+            }
+          },
+          onLeaveBack: () => {
+            if (sectionRef.current && sectionRef.current.dataset.navTheme !== 'dark') {
+              sectionRef.current.dataset.navTheme = 'dark';
+              window.dispatchEvent(new Event('nav-theme-sync'));
+            }
+          },
         },
       });
 
-      tl.to(
+      // 0% - 45%: Arch portal expansion + Sky-to-Courtyard vertical glide + title separation
+      tl.fromTo(
         titleWrapRef.current,
-        { y: -48, opacity: 0.15, duration: 0.5, ease: 'none' },
+        { yPercent: 0, opacity: 1 },
+        { yPercent: -65, opacity: 0, duration: 0.45, ease: 'none' },
         0
       )
         .fromTo(
@@ -54,19 +76,67 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
             height: '100vh',
             borderTopLeftRadius: '0px',
             borderTopRightRadius: '0px',
-            duration: 1,
+            duration: 0.45,
             ease: 'power2.inOut',
           },
           0
         )
         .fromTo(
+          mediaPlaneRef.current,
+          { scale: 1.08, yPercent: -4 },
+          { scale: 1.0, yPercent: 4, duration: 0.55, ease: 'none' },
+          0
+        )
+        .fromTo(
           overlayRef.current,
           { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
-          0.65
+          { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' },
+          0.22
+        )
+        .to(
+          overlayRef.current,
+          { yPercent: -65, opacity: 0, duration: 0.2, ease: 'none' },
+          0.42
+        )
+        // 45% - 78%: Floating Travertine Editorial Card + Explore Masterplan pill
+        .fromTo(
+          editorialCardRef.current,
+          { y: 36, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.14, ease: 'power3.out' },
+          0.45
+        )
+        .fromTo(
+          [cardHeadingRef.current, cardBodyRef.current],
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.12, stagger: 0.04, ease: 'power2.out' },
+          0.48
+        )
+        .fromTo(
+          actionPillRef.current,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.12, ease: 'power2.out' },
+          0.48
+        )
+        .to(
+          editorialCardRef.current,
+          { y: -40, opacity: 0, duration: 0.14, ease: 'power2.in' },
+          0.7
+        )
+        .to(
+          actionPillRef.current,
+          { y: 12, opacity: 0, duration: 0.1, ease: 'none' },
+          0.78
+        )
+        // 78% - 100%: Rising Circular Portal Transition into #storytelling
+        .fromTo(
+          portalOutRef.current,
+          { clipPath: 'circle(14% at 50% 115%)', opacity: 0 },
+          { clipPath: 'circle(95% at 50% 50%)', opacity: 1, duration: 0.22, ease: 'power2.inOut' },
+          0.78
         );
     }, sectionRef);
 
+    ScrollTrigger.refresh();
     return () => ctx.revert();
   }, [ready]);
 
@@ -77,7 +147,7 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
       data-nav-theme="dark"
       className="relative h-screen min-h-[680px] w-full overflow-hidden bg-[#1B1D1A] text-[#F3EFE7]"
     >
-      {/* Subtle Inner Architectural Hairline Frame (ERA-inspired) */}
+      {/* Subtle Inner Architectural Hairline Frame */}
       <div className="hidden lg:block absolute inset-6 border border-[#F3EFE7]/12 pointer-events-none z-10" />
 
       {/* Desktop Initial Centered Monumental Composition (Flanked by ROW A / ROW B) */}
@@ -109,31 +179,33 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
           ref={archRef}
           className="relative w-full h-screen lg:w-[26vw] lg:h-[38vh] lg:rounded-t-[400px] overflow-hidden border-t border-x border-[#F3EFE7]/20 bg-[#1B1D1A] pointer-events-auto will-change-[width,height,border-radius]"
         >
-          <div
-            className={`absolute inset-0 transition-opacity duration-700 ${
-              mood === 'day' ? 'opacity-100' : 'opacity-0 pointer-events-none'
-            }`}
-          >
-            <SafeImage
-              src="/images/hero-day.jpg"
-              alt="Contemporary duplex row house in morning daylight"
-              className="w-full h-full object-cover"
-              priority
-              sizes="100vw"
-            />
-          </div>
-          <div
-            className={`absolute inset-0 transition-opacity duration-700 ${
-              mood === 'evening' ? 'opacity-100' : 'opacity-0 pointer-events-none'
-            }`}
-          >
-            <SafeImage
-              src="/images/hero-evening.jpg"
-              alt="Contemporary duplex row house at evening"
-              className="w-full h-full object-cover"
-              priority
-              sizes="100vw"
-            />
+          <div ref={mediaPlaneRef} className="absolute inset-0 will-change-transform">
+            <div
+              className={`absolute inset-0 transition-opacity duration-700 ${
+                mood === 'day' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            >
+              <SafeImage
+                src="/images/hero-day.jpg"
+                alt="Contemporary duplex row house in morning daylight"
+                className="w-full h-full object-cover"
+                priority
+                sizes="100vw"
+              />
+            </div>
+            <div
+              className={`absolute inset-0 transition-opacity duration-700 ${
+                mood === 'evening' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            >
+              <SafeImage
+                src="/images/hero-evening.jpg"
+                alt="Contemporary duplex row house at evening"
+                className="w-full h-full object-cover"
+                priority
+                sizes="100vw"
+              />
+            </div>
           </div>
 
           <div className="absolute inset-0 bg-gradient-to-t from-[#1B1D1A]/85 via-[#1B1D1A]/20 to-[#1B1D1A]/35" />
@@ -200,6 +272,47 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
               </button>
             </div>
           </div>
+
+          {/* 45% - 78%: Floating Travertine Editorial Card (Desktop Pinned Sequence) */}
+          <div
+            ref={editorialCardRef}
+            className="hidden lg:block absolute left-20 bottom-20 z-20 bg-[#F3EFE7]/95 backdrop-blur-md text-[#1B1D1A] border border-[#1B1D1A]/10 p-8 md:p-10 max-w-md opacity-0 pointer-events-none"
+          >
+            <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#8C6849] block mb-3">
+              Architectural Rhythm
+            </span>
+            <h3
+              ref={cardHeadingRef}
+              className="font-serif-display text-3xl md:text-4xl leading-[1.02] font-normal"
+            >
+              Stone, Timber &amp; Private Courtyards
+            </h3>
+            <p
+              ref={cardBodyRef}
+              className="mt-3 text-sm text-[#5C5B55] leading-relaxed"
+            >
+              Sangamner grey-brown stone cladding, warm teak louvers, frameless glass
+              railings, and private ground-level entrances across 20 contemporary duplex
+              residences.
+            </p>
+          </div>
+
+          {/* Bottom-Center Action Pill during Mid-Pin Dwell */}
+          <button
+            ref={actionPillRef}
+            type="button"
+            onClick={onExploreMasterplan}
+            className="hidden lg:inline-flex items-center gap-2 absolute bottom-8 left-1/2 -translate-x-1/2 z-20 px-6 py-2.5 bg-[#1B1D1A]/85 text-[#F3EFE7] border border-[#F3EFE7]/25 backdrop-blur-md font-mono-tech text-[10px] uppercase tracking-[0.24em] opacity-0 hover:bg-[#8C6849] hover:border-[#8C6849] transition-colors cursor-pointer"
+          >
+            Explore Masterplan ↓
+          </button>
+
+          {/* 78% - 100%: Rising Circular Travertine Portal Curtain into #storytelling */}
+          <div
+            ref={portalOutRef}
+            aria-hidden="true"
+            className="hidden lg:block absolute inset-0 z-30 bg-[#F3EFE7] pointer-events-none opacity-0"
+          />
         </div>
       </div>
     </section>

@@ -34,10 +34,10 @@ export function ThreeReasonsSection() {
       data-nav-theme="light"
       className="relative bg-[#F3EFE7] text-[#1B1D1A] py-28 md:py-36 border-t border-[#D9D3C7]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         <div className="max-w-4xl mb-16 md:mb-24" data-reveal="line">
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#8C6849] block mb-4">
-            07 / Three Reasons
+            08 / Three Reasons
           </span>
           <h2 className="font-serif-display text-4xl sm:text-6xl md:text-[4.5rem] leading-[0.94] tracking-[-0.02em] uppercase font-normal">
             Why Monolith <span className="italic normal-case text-[#8C6849]">&amp; Courtyard</span>

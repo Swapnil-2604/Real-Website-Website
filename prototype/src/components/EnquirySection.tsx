@@ -20,6 +20,7 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState<EnquiryValidationErrors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -37,7 +38,7 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (submitting) return;
-    const payload = { intent, unit, name, phone, email, message, website };
+    const payload = { intent, unit, name, phone, email, message, consent, website };
     const nextErrors = validateEnquiry(payload);
     setErrors(nextErrors);
     setSubmitError(null);
@@ -64,13 +65,13 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
       data-nav-theme="dark"
       className="relative bg-[#1B1D1A] text-[#F3EFE7] pt-24 pb-24 md:pt-36 md:pb-32"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left: Monumental Editorial Closing + Architectural Render */}
           <div className="lg:col-span-5 space-y-8" data-reveal="line">
             <div>
               <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-4">
-                09 / Enquiry
+                10 / Enquiry
               </span>
               <h2 className="font-serif-display text-5xl sm:text-6xl leading-[0.92] tracking-tight uppercase font-normal">
                 Arrange a <br />
@@ -281,6 +282,31 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                   />
                 </div>
 
+                <div>
+                  <label className="flex items-start gap-3 cursor-pointer text-xs text-[#F3EFE7]/75 leading-relaxed">
+                    <input
+                      data-testid="enquiry-consent"
+                      type="checkbox"
+                      checked={consent}
+                      aria-invalid={Boolean(errors.consent)}
+                      onChange={(e) => {
+                        setConsent(e.target.checked);
+                        if (errors.consent) setErrors((p) => ({ ...p, consent: undefined }));
+                      }}
+                      className="mt-0.5 accent-[#8C6849] w-4 h-4 shrink-0 cursor-pointer"
+                    />
+                    <span>
+                      I consent to be contacted regarding my enquiry for Monolith &amp; Courtyard
+                      in accordance with the project privacy notice. *
+                    </span>
+                  </label>
+                  {errors.consent && (
+                    <p role="alert" data-testid="enquiry-error-consent" className="mt-1.5 text-xs text-[#E8DFD1]">
+                      {errors.consent}
+                    </p>
+                  )}
+                </div>
+
                 {submitError && (
                   <p role="alert" className="text-xs text-[#E8DFD1]">
                     {submitError}
@@ -308,7 +334,7 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
         {/* SECTION 10 — FINAL BRAND EXPERIENCE */}
         <div className="mt-28 md:mt-36 pt-16 border-t border-[#F3EFE7]/15 text-center" data-reveal="line">
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.3em] text-[#8C6849] block mb-4">
-            10 / A Place To Return To
+            11 / A Place To Return To
           </span>
           <h3 className="font-serif-display text-5xl sm:text-7xl md:text-[6.5rem] leading-[0.88] tracking-[-0.03em] uppercase font-normal">
             Monolith <span className="italic normal-case text-[#E8DFD1]">&amp; Courtyard</span>

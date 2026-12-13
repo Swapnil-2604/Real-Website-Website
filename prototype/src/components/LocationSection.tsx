@@ -26,7 +26,7 @@ export function LocationSection() {
         </div>
       </div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10 text-center">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20 text-center">
         <div data-reveal="line">
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#8C6849] block mb-4">
             05 / Real-Life Location

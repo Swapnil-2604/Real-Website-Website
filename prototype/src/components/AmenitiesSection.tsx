@@ -7,7 +7,7 @@ export function AmenitiesSection() {
       data-nav-theme="light"
       className="relative bg-[#F3EFE7] text-[#1B1D1A] py-28 md:py-40 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         {/* ERA "The Concept" Centered Monumental Uppercase Thesis */}
         <div className="max-w-4xl mx-auto text-center" data-reveal="line">
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#5C5B55] block mb-6">
