@@ -1,0 +1,11 @@
+.git
+.github
+cur_frames
+ref_frames
+phase8_issue01
+phase8_issue02
+phase8_issue03
+prototype/node_modules
+prototype/dist
+prototype/walkthrough_videos
+*.md
