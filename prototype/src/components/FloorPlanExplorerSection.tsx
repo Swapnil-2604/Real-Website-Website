@@ -1,0 +1,299 @@
+import { useMemo, useState } from 'react';
+import { SAMPLE_FLOOR_PLAN_ROOMS } from '../data/residences';
+import { SafeImage } from './SafeImage';
+
+export function FloorPlanExplorerSection() {
+  const [level, setLevel] = useState<'Ground Floor' | 'First Floor'>('Ground Floor');
+
+  const rooms = useMemo(
+    () => SAMPLE_FLOOR_PLAN_ROOMS.filter((r) => r.level === level),
+    [level]
+  );
+
+  const [selectedRoomId, setSelectedRoomId] = useState<string>(rooms[0].id);
+
+  const activeRoom = useMemo(
+    () => rooms.find((r) => r.id === selectedRoomId) ?? rooms[0],
+    [rooms, selectedRoomId]
+  );
+
+  const handleLevelChange = (nextLevel: 'Ground Floor' | 'First Floor') => {
+    setLevel(nextLevel);
+    const first = SAMPLE_FLOOR_PLAN_ROOMS.find((r) => r.level === nextLevel);
+    if (first) setSelectedRoomId(first.id);
+  };
+
+  return (
+    <section
+      id="floor-plans"
+      className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-32 border-b border-[#D9D3C7]"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9D3C7] pb-6 mb-12" data-reveal="line">
+          <div>
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-2">
+              05 / Living Spaces
+            </span>
+            <h2 className="font-serif-display text-4xl md:text-6xl tracking-tight font-normal">
+              Two Levels of{' '}
+              <span className="italic text-[#8C6849]">Light &amp; Flow.</span>
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6">
+            <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#5C5B55]">
+              Schematic Prototype · Pending Client CAD
+            </span>
+            <div className="flex gap-5">
+              {(['Ground Floor', 'First Floor'] as const).map((lvl) => (
+                <button
+                  key={lvl}
+                  data-testid={lvl === 'Ground Floor' ? 'floor-tab-ground' : 'floor-tab-first'}
+                  onClick={() => handleLevelChange(lvl)}
+                  className={`text-xs font-mono-tech uppercase tracking-[0.16em] pb-1 border-b-2 cursor-pointer transition-colors ${
+                    level === lvl
+                      ? 'border-[#1B1D1A] text-[#1B1D1A] font-medium'
+                      : 'border-transparent text-[#5C5B55] hover:text-[#1B1D1A]'
+                  }`}
+                >
+                  {lvl}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left: Unboxed Architectural Blueprint Schematic */}
+          <div className="lg:col-span-7">
+            <div className="relative aspect-[16/10] bg-[#F3EFE7] border-t border-b border-[#D9D3C7] overflow-hidden">
+              <svg
+                viewBox="0 0 800 500"
+                className="w-full h-full"
+                aria-label={`${level} schematic blueprint`}
+              >
+                <defs>
+                  <pattern id="bpGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path
+                      d="M 40 0 L 0 0 0 40"
+                      fill="none"
+                      stroke="#D9D3C7"
+                      strokeWidth="0.7"
+                    />
+                  </pattern>
+                </defs>
+                <rect width="800" height="500" fill="url(#bpGrid)" />
+
+                <rect
+                  x="90"
+                  y="40"
+                  width="620"
+                  height="420"
+                  fill="none"
+                  stroke="#BDB5A7"
+                  strokeWidth="1"
+                  strokeDasharray="6 6"
+                />
+
+                <rect
+                  x="110"
+                  y="60"
+                  width="580"
+                  height="380"
+                  fill="#F3EFE7"
+                  stroke="#1B1D1A"
+                  strokeWidth="2.5"
+                />
+
+                {level === 'Ground Floor' ? (
+                  <>
+                    <rect
+                      x="110"
+                      y="60"
+                      width="580"
+                      height="90"
+                      fill="#4A5D4E"
+                      fillOpacity="0.14"
+                      stroke="#4A5D4E"
+                      strokeWidth="1"
+                      strokeDasharray="4 4"
+                    />
+                    <rect
+                      x="110"
+                      y="150"
+                      width="370"
+                      height="170"
+                      fill="none"
+                      stroke="#1B1D1A"
+                      strokeWidth="1.5"
+                    />
+                    <rect
+                      x="480"
+                      y="150"
+                      width="210"
+                      height="170"
+                      fill="none"
+                      stroke="#1B1D1A"
+                      strokeWidth="1.5"
+                    />
+                    <g stroke="#8C6849" strokeWidth="1" opacity="0.7">
+                      <rect x="410" y="320" width="70" height="120" fill="#E8E3D9" />
+                      <line x1="410" y1="340" x2="480" y2="340" />
+                      <line x1="410" y1="360" x2="480" y2="360" />
+                      <line x1="410" y1="380" x2="480" y2="380" />
+                      <line x1="410" y1="400" x2="480" y2="400" />
+                      <line x1="410" y1="420" x2="480" y2="420" />
+                    </g>
+                    <rect
+                      x="110"
+                      y="320"
+                      width="300"
+                      height="120"
+                      fill="#8C6849"
+                      fillOpacity="0.1"
+                      stroke="#1B1D1A"
+                      strokeWidth="1.5"
+                    />
+                    <text
+                      x="260"
+                      y="388"
+                      textAnchor="middle"
+                      fill="#5C5B55"
+                      fontSize="11"
+                      fontFamily="IBM Plex Mono"
+                    >
+                      PRIVATE PARKING &amp; ENTRY
+                    </text>
+                  </>
+                ) : (
+                  <>
+                    <rect
+                      x="110"
+                      y="60"
+                      width="340"
+                      height="240"
+                      fill="none"
+                      stroke="#1B1D1A"
+                      strokeWidth="1.5"
+                    />
+                    <rect
+                      x="450"
+                      y="60"
+                      width="240"
+                      height="240"
+                      fill="none"
+                      stroke="#1B1D1A"
+                      strokeWidth="1.5"
+                    />
+                    <rect
+                      x="450"
+                      y="300"
+                      width="90"
+                      height="140"
+                      fill="#E8E3D9"
+                      stroke="#1B1D1A"
+                      strokeWidth="1"
+                    />
+                    <rect
+                      x="110"
+                      y="300"
+                      width="340"
+                      height="140"
+                      fill="#8C6849"
+                      fillOpacity="0.12"
+                      stroke="#8C6849"
+                      strokeWidth="2"
+                      strokeDasharray="6 4"
+                    />
+                    <text
+                      x="280"
+                      y="375"
+                      textAnchor="middle"
+                      fill="#8C6849"
+                      fontSize="12"
+                      fontFamily="IBM Plex Mono"
+                    >
+                      GLASS-RAILED BALCONY
+                    </text>
+                  </>
+                )}
+
+                <g transform="translate(748, 54)" stroke="#5C5B55" fill="none">
+                  <circle cx="0" cy="0" r="16" strokeWidth="1" />
+                  <path d="M0 -11 L4 4 L0 0 L-4 4 Z" fill="#8C6849" stroke="none" />
+                </g>
+              </svg>
+
+              {rooms.map((room, i) => {
+                const isSelected = room.id === activeRoom.id;
+                return (
+                  <button
+                    key={room.id}
+                    data-testid={`floor-hotspot-${room.id}`}
+                    onClick={() => setSelectedRoomId(room.id)}
+                    style={{ left: `${room.hotspot.x}%`, top: `${room.hotspot.y}%` }}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 px-3 py-1.5 text-[11px] font-mono-tech transition-all cursor-pointer border ${
+                      isSelected
+                        ? 'bg-[#1B1D1A] text-[#F3EFE7] border-[#1B1D1A] z-10'
+                        : 'bg-[#F3EFE7]/95 text-[#1B1D1A] border-[#8C6849] hover:bg-[#8C6849] hover:text-[#F3EFE7]'
+                    }`}
+                  >
+                    <span>0{i + 1}</span>
+                    <span className="hidden sm:inline">{room.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: Borderless Interior Frame + Minimal Zone Selector */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="aspect-[16/10] overflow-hidden">
+              <SafeImage
+                src={
+                  activeRoom.id === 'ff-balcony'
+                    ? '/images/arch-stone-timber.jpg'
+                    : activeRoom.id === 'gf-parking'
+                    ? '/images/arch-streetscape.jpg'
+                    : activeRoom.id === 'gf-garden'
+                    ? '/images/amenity-garden.jpg'
+                    : '/images/interior-living.jpg'
+                }
+                alt={activeRoom.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between text-[11px] font-mono-tech uppercase tracking-[0.18em]">
+                <span className="text-[#8C6849]">{activeRoom.level}</span>
+                <span className="text-[#5C5B55]">{activeRoom.sampleDimensions}</span>
+              </div>
+              <h3 className="mt-2 font-serif-display text-3xl md:text-4xl" data-testid="active-room-name">
+                {activeRoom.name}
+              </h3>
+              <p className="mt-2 text-sm text-[#5C5B55] leading-relaxed">
+                {activeRoom.description}
+              </p>
+            </div>
+
+            <div className="border-t border-[#D9D3C7] divide-y divide-[#D9D3C7]">
+              {rooms.map((room, idx) => (
+                <button
+                  key={room.id}
+                  onClick={() => setSelectedRoomId(room.id)}
+                  className={`w-full py-3 flex items-center justify-between text-left cursor-pointer transition-colors ${
+                    room.id === activeRoom.id ? 'text-[#1B1D1A] font-medium' : 'text-[#5C5B55] hover:text-[#1B1D1A]'
+                  }`}
+                >
+                  <span className="text-xs">{room.name}</span>
+                  <span className="font-mono-tech text-[10px]">0{idx + 1}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

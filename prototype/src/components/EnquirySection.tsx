@@ -1,0 +1,220 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { RESIDENCES } from '../data/residences';
+import { ArrowUpRight, CheckCircle2, MessageCircle } from 'lucide-react';
+import { SafeImage } from './SafeImage';
+
+interface EnquirySectionProps {
+  preferredUnitId: string;
+}
+
+export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
+  const [intent, setIntent] = useState<'visit' | 'pricing'>('visit');
+  const [unit, setUnit] = useState(preferredUnitId || 'Any Available Residence');
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [visitDate, setVisitDate] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (preferredUnitId) {
+      setUnit(preferredUnitId);
+      setIntent('pricing');
+      setSubmitted(false);
+    }
+  }, [preferredUnitId]);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !phone.trim()) return;
+    setSubmitted(true);
+  };
+
+  return (
+    <section
+      id="enquiry"
+      className="relative bg-[#1B1D1A] text-[#F3EFE7] pt-24 pb-24 md:pt-32 md:pb-32"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left: Monumental Editorial Closing + One Strong Architectural Photograph */}
+          <div className="lg:col-span-5 space-y-8" data-reveal="line">
+            <div>
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-4">
+                11 / Private Consultation
+              </span>
+              <h2 className="font-serif-display text-5xl sm:text-6xl leading-[0.94] tracking-tight font-normal">
+                Arrange a <br />
+                <span className="italic text-[#E8DFD1]">Private Viewing.</span>
+              </h2>
+            </div>
+
+            <div className="aspect-[16/10] overflow-hidden bg-[#262824]" data-reveal="clip-center">
+              <div className="w-full h-full" data-reveal="scale-crop">
+                <SafeImage
+                  src="/images/hero-evening.jpg"
+                  alt="Evening facade of contemporary duplex row house"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#F3EFE7]/15">
+              <a
+                href="#enquiry"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIntent('visit');
+                }}
+                className="inline-flex items-center gap-3 pt-4 text-xs font-mono-tech uppercase tracking-[0.18em] text-[#E8DFD1] hover:text-[#8C6849] transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-[#8C6849]" />
+                <span>WhatsApp Sales Concierge (Prototype)</span>
+              </a>
+              <span className="pt-4 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#F3EFE7]/45">
+                By Appointment Only
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Minimal Hairline Consultation Form */}
+          <div className="lg:col-span-7 lg:pt-12" data-reveal="line">
+            <p className="text-sm md:text-base text-[#F3EFE7]/70 leading-relaxed max-w-xl mb-10">
+              Request unit-specific pricing or schedule a private site walkthrough for Row A
+              or Row B. Verified floor plans and specifications are shared upon consultation.
+            </p>
+
+            {submitted ? (
+              <div data-testid="enquiry-confirmation" className="py-12 border-t border-b border-[#F3EFE7]/20 space-y-4">
+                <CheckCircle2 className="w-10 h-10 text-[#4A5D4E]" />
+                <h3 className="font-serif-display text-3xl">
+                  Consultation Logged (Prototype)
+                </h3>
+                <p className="text-sm text-[#F3EFE7]/75 max-w-md">
+                  Thank you, <span className="text-[#F3EFE7]">{name}</span>. Your{' '}
+                  {intent === 'pricing' ? 'pricing request' : 'private viewing'} for{' '}
+                  <span className="font-mono-tech text-[#E8DFD1]">{unit}</span> has been
+                  recorded in this prototype.
+                </p>
+                <button
+                  onClick={() => setSubmitted(false)}
+                  className="text-xs font-mono-tech uppercase tracking-[0.18em] border-b border-[#F3EFE7]/50 pb-1 cursor-pointer"
+                >
+                  Submit Another Request
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="flex gap-6 border-b border-[#F3EFE7]/15 pb-3">
+                  <button
+                    type="button"
+                    onClick={() => setIntent('visit')}
+                    className={`text-xs font-mono-tech uppercase tracking-[0.18em] pb-1 border-b-2 cursor-pointer transition-colors ${
+                      intent === 'visit'
+                        ? 'border-[#8C6849] text-[#F3EFE7]'
+                        : 'border-transparent text-[#F3EFE7]/50 hover:text-[#F3EFE7]'
+                    }`}
+                  >
+                    Schedule Site Visit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIntent('pricing')}
+                    className={`text-xs font-mono-tech uppercase tracking-[0.18em] pb-1 border-b-2 cursor-pointer transition-colors ${
+                      intent === 'pricing'
+                        ? 'border-[#8C6849] text-[#F3EFE7]'
+                        : 'border-transparent text-[#F3EFE7]/50 hover:text-[#F3EFE7]'
+                    }`}
+                  >
+                    Request Pricing
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <div>
+                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                      Full Name *
+                    </label>
+                    <input
+                      data-testid="enquiry-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
+                      className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                      Phone / WhatsApp *
+                    </label>
+                    <input
+                      data-testid="enquiry-phone"
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 98XXX XXXXX"
+                      className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <div>
+                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                      Preferred Residence
+                    </label>
+                    <select
+                      data-testid="enquiry-unit-select"
+                      value={unit}
+                      onChange={(e) => setUnit(e.target.value)}
+                      className="w-full py-3 bg-[#1B1D1A] border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] focus:outline-none focus:border-[#8C6849]"
+                    >
+                      <option value="Any Available Residence">
+                        Any Available Residence
+                      </option>
+                      <option value="Row A (A-01 to A-10)">Row A (A-01 to A-10)</option>
+                      <option value="Row B (B-01 to B-10)">Row B (B-01 to B-10)</option>
+                      {RESIDENCES.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          House {r.id} ({r.row} · {r.position} · {r.status})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                      Preferred Visit Date
+                    </label>
+                    <input
+                      type="date"
+                      value={visitDate}
+                      onChange={(e) => setVisitDate(e.target.value)}
+                      className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] focus:outline-none focus:border-[#8C6849]"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  data-testid="enquiry-submit"
+                  type="submit"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#F3EFE7] text-[#1B1D1A] text-xs font-mono-tech uppercase tracking-[0.18em] hover:bg-[#8C6849] hover:text-[#F3EFE7] transition-colors cursor-pointer"
+                >
+                  <span>
+                    {intent === 'pricing'
+                      ? `Request Pricing for ${unit}`
+                      : 'Request Private Viewing'}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

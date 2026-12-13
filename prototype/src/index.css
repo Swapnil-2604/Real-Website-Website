@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --bg-travertine: #F3EFE7;
+  --bg-drafting: #E8E3D9;
+  --ink-basalt: #1B1D1A;
+  --ink-muted: #5C5B55;
+  --accent-teak: #8C6849;
+  --accent-sage: #4A5D4E;
+  --accent-amber: #C57B27;
+  --border-stone: #D9D3C7;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #1B1D1A;
+    color: var(--ink-basalt);
+    scroll-behavior: auto;
+  }
+
+  .font-serif-display {
+    font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-travertine);
+}
+::-webkit-scrollbar-thumb {
+  background: #BDB5A7;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-teak);
+}
+
+/* Hide scrollbar for horizontal mobile strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion accessibility guard */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
