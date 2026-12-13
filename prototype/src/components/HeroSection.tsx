@@ -6,15 +6,24 @@ import { prefersReducedMotion } from '../motion/motionTokens';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Tunable Issue 01 & Hero constants
-const HERO_END = '+=190%';
+// Tunable Issue 01 & Issue 02 Hero constants
+const HERO_SCROLL_LENGTH = '+=240%';
 const ARCH_START = 0.0;
-const ARCH_END = 0.2;
+const ARCH_END = 0.16;
 const ARCH_INITIAL_CLIP = 'inset(88% 43% 0% 43% round 999px 999px 0 0)';
 const ARCH_FINAL_CLIP = 'inset(0% 0% 0% 0% round 0px)';
 const ARCH_EASE = 'power2.inOut';
 const HERO_IMAGE_INITIAL_SCALE = 1.14;
 const HERO_IMAGE_SETTLED_SCALE = 1.03;
+const GLIDE_START = 0.34;
+const GLIDE_END = 0.7;
+const GLIDE_INITIAL_Y = -3;
+const GLIDE_FINAL_Y = 4;
+const GLIDE_FINAL_SCALE = 1.0;
+const CARD_ENTER_AT = 0.38;
+const CTA_ENTER_AT = 0.44;
+const DWELL_EXIT_AT = 0.7;
+const HOLD_END = 0.76;
 const PORTAL_REVEAL_AT = 0.76;
 const PORTAL_INITIAL_CLIP = 'circle(0% at 50% 108%)';
 const PORTAL_FINAL_CLIP = 'circle(135% at 50% 50%)';
@@ -58,12 +67,15 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
         clipPath: PORTAL_INITIAL_CLIP,
         autoAlpha: 0,
       });
+      gsap.set(floatingCardRef.current, { autoAlpha: 0, x: -28, y: 10 });
+      gsap.set(actionPillRef.current, { autoAlpha: 0, y: 24, scale: 0.96 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
+          id: 'hero-pin',
           trigger: sectionRef.current,
           start: 'top top',
-          end: HERO_END,
+          end: HERO_SCROLL_LENGTH,
           pin: true,
           scrub: 1.1,
           anticipatePin: 1,
@@ -134,48 +146,55 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
         )
         .fromTo(
           heroMediaRef.current,
-          { scale: HERO_IMAGE_INITIAL_SCALE, yPercent: -4 },
+          { scale: HERO_IMAGE_INITIAL_SCALE, yPercent: GLIDE_INITIAL_Y },
           {
             scale: HERO_IMAGE_SETTLED_SCALE,
-            yPercent: -1,
+            yPercent: GLIDE_INITIAL_Y,
             duration: ARCH_END - ARCH_START,
             ease: ARCH_EASE,
           },
           ARCH_START
         )
+        // 0.34 -> 0.70: Dwell — vertical image glide from sky towards courtyard & terrace
         .to(
           heroMediaRef.current,
-          { scale: 1.0, yPercent: 4, duration: 0.54, ease: 'none' },
-          ARCH_END
+          {
+            scale: GLIDE_FINAL_SCALE,
+            yPercent: GLIDE_FINAL_Y,
+            duration: GLIDE_END - GLIDE_START,
+            ease: 'none',
+          },
+          GLIDE_START
         )
         .fromTo(
           moodControlsRef.current,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
+          { autoAlpha: 0, y: 12 },
+          { autoAlpha: 1, y: 0, duration: 0.08, ease: 'power2.out' },
           ARCH_END
         )
-        // 0.46 -> 0.76: Pinned Travertine Floating Editorial Card + Action Pill
+        // 0.38 -> 0.70: Editorial Card (directional x/fade) + staggered Bottom-Centre CTA
         .fromTo(
           floatingCardRef.current,
-          { opacity: 0, y: 28 },
-          { opacity: 1, y: 0, duration: 0.08, ease: 'power3.out' },
-          0.46
+          { autoAlpha: 0, x: -28, y: 10 },
+          { autoAlpha: 1, x: 0, y: 0, duration: 0.1, ease: 'power3.out' },
+          CARD_ENTER_AT
         )
         .fromTo(
           actionPillRef.current,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
-          0.46
+          { autoAlpha: 0, y: 24, scale: 0.96 },
+          { autoAlpha: 1, y: 0, scale: 1, duration: 0.1, ease: 'power2.out' },
+          CTA_ENTER_AT
         )
+        // 0.70 -> 0.76: Hold completes, clean exit before PORTAL_REVEAL_AT (0.76)
         .to(
           floatingCardRef.current,
-          { opacity: 0, y: -36, duration: 0.08, ease: 'power2.in' },
-          0.68
+          { autoAlpha: 0, x: -16, y: -24, duration: HOLD_END - DWELL_EXIT_AT, ease: 'power2.in' },
+          DWELL_EXIT_AT
         )
         .to(
           [moodControlsRef.current, actionPillRef.current],
-          { opacity: 0, duration: 0.08, ease: 'none' },
-          0.68
+          { autoAlpha: 0, duration: HOLD_END - DWELL_EXIT_AT, ease: 'none' },
+          DWELL_EXIT_AT
         )
         // PORTAL_REVEAL_AT -> 1.00: Populated Rising Travertine Portal Dome (hidden until PORTAL_REVEAL_AT)
         .fromTo(
@@ -201,7 +220,7 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
       id="hero"
       ref={sectionRef}
       data-nav-theme="dark"
-      className="relative h-screen min-h-[680px] w-full overflow-hidden bg-[#1B1D1A] text-[#F3EFE7] -mb-1"
+      className="relative h-[100svh] min-h-[680px] w-full overflow-hidden bg-[#1B1D1A] text-[#F3EFE7] -mb-1"
     >
       {/* Subtle Architectural Hairline Perimeter Frame */}
       <div className="pointer-events-none absolute inset-4 md:inset-7 border border-[#F3EFE7]/12 z-20" />
@@ -260,7 +279,7 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
         }
         className="absolute inset-0 z-20 overflow-hidden bg-[#1B1D1A] will-change-[clip-path,transform,opacity]"
       >
-        <div ref={heroMediaRef} className="absolute inset-0 will-change-transform">
+        <div ref={heroMediaRef} className="absolute -inset-y-[6%] inset-x-0 will-change-transform">
           <div
             className={`absolute inset-0 transition-opacity duration-700 ${
               mood === 'day' ? 'opacity-100' : 'opacity-0 pointer-events-none'
@@ -298,7 +317,7 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
           } relative z-10 h-full max-w-[1440px] mx-auto px-5 md:px-10 pt-24 pb-10 flex-col justify-between`}
         >
           <div className="h-4" />
-          <div className="max-w-xl">
+          <div className={`max-w-xl ${reducedMotion ? 'mb-64' : ''}`}>
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#E8DFD1]/85 mb-3">
               20 Contemporary Duplex Residences
             </p>
@@ -386,30 +405,37 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
           </button>
         </div>
 
-        {/* 0.46 -> 0.76: Pinned Travertine Floating Editorial Card */}
+        {/* Pinned Travertine Floating Editorial Card (Visible & static in reduced-motion) */}
         <div
           ref={floatingCardRef}
-          className="hidden lg:block absolute left-6 md:left-14 xl:left-24 bottom-12 md:bottom-16 z-30 bg-[#F3EFE7]/95 backdrop-blur-md text-[#1B1D1A] border border-[#1B1D1A]/10 p-7 md:p-9 max-w-md shadow-2xl opacity-0 pointer-events-none"
+          data-testid="hero-editorial-card"
+          className={`${
+            reducedMotion ? 'block opacity-100 visible' : 'hidden lg:block invisible opacity-0'
+          } absolute left-5 right-5 sm:right-auto sm:left-6 md:left-14 xl:left-24 bottom-24 z-30 bg-[#F3EFE7]/95 backdrop-blur-md text-[#1B1D1A] border border-[#1B1D1A]/15 p-5 md:p-8 max-w-md shadow-2xl pointer-events-none`}
         >
-          <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#8C6849] block mb-3">
+          <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#8C6849] block mb-2">
             Architectural Rhythm
           </span>
-          <h3 className="font-serif-display text-3xl md:text-4xl leading-[1.02] font-normal">
+          <h3 className="font-serif-display text-2xl md:text-4xl leading-[1.02] font-normal">
             Stone, Timber &amp; Private Courtyards
           </h3>
-          <p className="mt-3 text-sm text-[#5C5B55] leading-relaxed">
+          <p className="mt-2.5 text-xs md:text-sm text-[#5C5B55] leading-relaxed">
             Sangamner grey-brown stone cladding, warm teak timber louvers, frameless glass
             balcony railings, and private ground-level entrances across 20 contemporary duplex
             residences.
           </p>
         </div>
 
-        {/* Bottom-Center Action Pill during Mid-Pin Dwell */}
+        {/* Bottom-Center Action Pill (Lenis scroll, min 44x44px touch target, hidden/unfocusable outside dwell) */}
         <button
           ref={actionPillRef}
+          data-testid="hero-cta-pill"
           type="button"
           onClick={onExploreMasterplan}
-          className="hidden lg:inline-flex items-center gap-2 absolute bottom-8 left-1/2 -translate-x-1/2 z-30 px-6 py-2.5 bg-[#1B1D1A]/85 text-[#F3EFE7] border border-[#F3EFE7]/25 backdrop-blur-md font-mono-tech text-[10px] uppercase tracking-[0.24em] opacity-0 hover:bg-[#8C6849] hover:border-[#8C6849] transition-colors cursor-pointer"
+          aria-label="Explore 20 residences masterplan"
+          className={`${
+            reducedMotion ? 'inline-flex opacity-100 visible' : 'hidden lg:inline-flex invisible opacity-0'
+          } items-center justify-center gap-2 min-h-[44px] min-w-[44px] absolute bottom-8 left-1/2 -translate-x-1/2 z-30 px-6 py-3 bg-[#1B1D1A]/90 text-[#F3EFE7] border border-[#F3EFE7]/25 backdrop-blur-md font-mono-tech text-[10px] uppercase tracking-[0.24em] hover:bg-[#8C6849] hover:border-[#8C6849] transition-colors cursor-pointer`}
         >
           Explore Masterplan ↓
         </button>
