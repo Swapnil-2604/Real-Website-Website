@@ -34,7 +34,7 @@ export function PropertyDetailDrawer({
 
   const mediaSrc =
     mediaTab === 'Exterior'
-      ? '/images/hero-day.jpg'
+      ? '/images/reason-geometric-facade.jpg'
       : mediaTab === 'Interior'
       ? '/images/interior-living.jpg'
       : '/images/arch-streetscape.jpg';

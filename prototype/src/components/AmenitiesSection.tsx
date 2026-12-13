@@ -1,93 +1,62 @@
 import { SafeImage } from './SafeImage';
 
-const COMMUNITY_CHAPTERS = [
-  {
-    num: '01',
-    title: 'Gated Community Entry',
-    tag: 'Confirmed Site Feature',
-    description:
-      'Controlled perimeter access for all twenty residences, creating a quiet, private residential enclave.',
-    image: '/images/amenity-gate.jpg',
-  },
-  {
-    num: '02',
-    title: 'Landscaped Surroundings',
-    tag: 'Confirmed Site Feature',
-    description:
-      'Green perimeter buffers, shaded walking paths, and front-yard planting integrated around both rows.',
-    image: '/images/amenity-garden.jpg',
-  },
-  {
-    num: '03',
-    title: 'Internal Access Avenue & Private Parking',
-    tag: 'Confirmed Site Feature',
-    description:
-      'A calm paved internal road separating Row A and Row B, with dedicated covered parking integrated into every plot.',
-    image: '/images/arch-streetscape.jpg',
-  },
-];
-
 export function AmenitiesSection() {
   return (
     <section
-      id="amenities"
-      className="relative bg-[#F3EFE7] text-[#1B1D1A] py-24 md:py-36 border-b border-[#D9D3C7]"
+      id="community"
+      data-nav-theme="light"
+      className="relative bg-[#F3EFE7] text-[#1B1D1A] py-28 md:py-40 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10">
-        <div className="max-w-3xl mb-16 md:mb-24" data-reveal="line">
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-3">
-            06 / Community &amp; Grounds
+        {/* ERA "The Concept" Centered Monumental Uppercase Thesis */}
+        <div className="max-w-4xl mx-auto text-center" data-reveal="line">
+          <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#5C5B55] block mb-6">
+            03 / Community Experience
           </span>
-          <h2 className="font-serif-display text-4xl sm:text-6xl leading-[0.98] tracking-tight font-normal">
-            Grounded Community{' '}
-            <span className="italic text-[#8C6849]">Living.</span>
+          <h2 className="font-serif-display text-4xl sm:text-6xl md:text-[4.25rem] leading-[0.98] tracking-[-0.02em] uppercase font-normal">
+            Designed as a community,{' '}
+            <span className="italic normal-case text-[#8C6849]">
+              not just a collection of homes.
+            </span>
           </h2>
-          <p className="mt-4 text-xs font-mono-tech text-[#5C5B55]">
-            Displaying confirmed site layout features only. Additional amenities await client confirmation.
+          <p className="mt-8 text-sm md:text-base text-[#5C5B55] max-w-lg mx-auto leading-relaxed">
+            A private gated community comprising twenty contemporary duplex row houses across
+            Row A and Row B—connected by an internal avenue, individual parking bays, and
+            landscaped surroundings.
           </p>
         </div>
 
-        {/* Image-Led Alternating Asymmetric Diptychs */}
-        <div className="space-y-20 md:space-y-28">
-          {COMMUNITY_CHAPTERS.map((item, idx) => {
-            const reverse = idx % 2 === 1;
-            return (
-              <article
-                key={item.num}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
-              >
-                <div
-                  className={`lg:col-span-8 overflow-hidden aspect-[16/10] ${
-                    reverse ? 'lg:order-2' : ''
-                  }`}
-                  data-reveal={reverse ? 'clip-right' : 'clip-left'}
-                >
-                  <div className="w-full h-[112%] -mt-[6%]" data-parallax="8">
-                    <SafeImage
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
+        {/* Layered Multi-Speed Parallax Community Compositions */}
+        <div className="mt-20 md:mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden aspect-[16/10]" data-reveal="clip-left">
+              <div className="w-full h-[112%] -mt-[6%]" data-parallax="10">
+                <SafeImage
+                  src="/images/community-walkway.jpg"
+                  alt="Landscaped pedestrian walkway and shared green pocket park between Row A and Row B"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+              01 — Internal Avenue &amp; Private Entrances
+            </span>
+          </div>
 
-                <div
-                  className={`lg:col-span-4 ${reverse ? 'lg:order-1' : ''}`}
-                  data-reveal="line"
-                >
-                  <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#8C6849] block mb-3">
-                    {item.num} · {item.tag}
-                  </span>
-                  <h3 className="font-serif-display text-3xl md:text-4xl font-normal">
-                    {item.title}
-                  </h3>
-                  <p className="mt-4 text-sm md:text-base text-[#5C5B55] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
+          <div className="lg:col-span-5 lg:mt-20 space-y-8">
+            <div className="overflow-hidden aspect-[16/10]" data-reveal="clip-right">
+              <div className="w-full h-[112%] -mt-[6%]" data-parallax="-6">
+                <SafeImage
+                  src="/images/amenity-gate.jpg"
+                  alt="Gated residential entrance pavilion in stone and timber"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+              02 — Gated Entrance &amp; Perimeter Landscaping
+            </span>
+          </div>
         </div>
       </div>
     </section>

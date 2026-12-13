@@ -6,15 +6,15 @@ import { RESIDENCES, type Residence } from './data/residences';
 import { initScrollChoreography, prefersReducedMotion } from './motion/motionTokens';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
+import { ScrollProgressRuler } from './components/ScrollProgressRuler';
 import { HeroSection } from './components/HeroSection';
 import { ProjectIntroSection } from './components/ProjectIntroSection';
-import { LocationSection } from './components/LocationSection';
-import { ResidencesSection } from './components/ResidencesSection';
-import { InteractiveMasterplanSection } from './components/InteractiveMasterplanSection';
-import { FloorPlanExplorerSection } from './components/FloorPlanExplorerSection';
 import { AmenitiesSection } from './components/AmenitiesSection';
 import { ArchitectureSection } from './components/ArchitectureSection';
-import { SpecificationsSection } from './components/SpecificationsSection';
+import { LocationSection } from './components/LocationSection';
+import { InteractiveMasterplanSection } from './components/InteractiveMasterplanSection';
+import { FloorPlanExplorerSection } from './components/FloorPlanExplorerSection';
+import { ThreeReasonsSection } from './components/ThreeReasonsSection';
 import { GallerySection } from './components/GallerySection';
 import { EnquirySection } from './components/EnquirySection';
 import { PropertyDetailDrawer } from './components/PropertyDetailDrawer';
@@ -56,7 +56,10 @@ export function App() {
   useEffect(() => {
     if (!ready) return;
     const cleanup = initScrollChoreography(mainRef.current);
-    const refresh = () => ScrollTrigger.refresh();
+    const refresh = () => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    };
     window.addEventListener('load', refresh);
     const timer = setTimeout(refresh, 350);
 
@@ -101,10 +104,11 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F3EFE7] text-[#1B1D1A]">
+    <div className="min-h-screen bg-[#1B1D1A] text-[#1B1D1A]">
       {!ready && <Preloader onComplete={() => setReady(true)} />}
 
       <Navbar ready={ready} onNavigate={scrollToSection} />
+      <ScrollProgressRuler />
 
       <main ref={mainRef}>
         <HeroSection
@@ -112,10 +116,9 @@ export function App() {
           onExploreMasterplan={() => scrollToSection('masterplan')}
         />
         <ProjectIntroSection />
+        <AmenitiesSection />
+        <ArchitectureSection ready={ready} onEnquire={() => scrollToSection('enquiry')} />
         <LocationSection />
-        <ResidencesSection
-          onSelectMasterplan={() => scrollToSection('masterplan')}
-        />
         <InteractiveMasterplanSection
           selectedUnit={selectedUnit}
           compareIds={compareIds}
@@ -124,17 +127,23 @@ export function App() {
           onOpenCompareModal={() => setCompareOpen(true)}
         />
         <FloorPlanExplorerSection />
-        <AmenitiesSection />
-        <ArchitectureSection />
-        <SpecificationsSection />
+        <ThreeReasonsSection />
         <GallerySection />
         <EnquirySection preferredUnitId={preferredUnitId} />
       </main>
 
-      <footer className="bg-[#1B1D1A] text-[#F3EFE7]/55 py-10 px-5 md:px-10 border-t border-[#F3EFE7]/10">
+      <footer
+        data-nav-theme="dark"
+        className="bg-[#1B1D1A] text-[#F3EFE7]/55 py-10 px-5 md:px-10 border-t border-[#F3EFE7]/10"
+      >
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono-tech uppercase tracking-[0.18em]">
-          <span>MONOLITH &amp; COURTYARD — PHASE 3 ARCHITECTURAL EXPERIENCE</span>
-          <span>20 DUPLEX ROW HOUSES (ROW A &amp; ROW B) · SAMPLE DATA</span>
+          <span>MONOLITH &amp; COURTYARD — PHASE 4 EXPERIENCE RECREATION</span>
+          <button
+            onClick={() => scrollToSection('hero')}
+            className="hover:text-[#F3EFE7] transition-colors cursor-pointer"
+          >
+            Back to Top ↑
+          </button>
         </div>
       </footer>
 

@@ -12,7 +12,8 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
   const [unit, setUnit] = useState(preferredUnitId || 'Any Available Residence');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [visitDate, setVisitDate] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -32,27 +33,28 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
   return (
     <section
       id="enquiry"
-      className="relative bg-[#1B1D1A] text-[#F3EFE7] pt-24 pb-24 md:pt-32 md:pb-32"
+      data-nav-theme="dark"
+      className="relative bg-[#1B1D1A] text-[#F3EFE7] pt-24 pb-24 md:pt-36 md:pb-32"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left: Monumental Editorial Closing + One Strong Architectural Photograph */}
+          {/* Left: Monumental Editorial Closing + Architectural Render */}
           <div className="lg:col-span-5 space-y-8" data-reveal="line">
             <div>
               <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-4">
-                11 / Private Consultation
+                09 / Enquiry
               </span>
-              <h2 className="font-serif-display text-5xl sm:text-6xl leading-[0.94] tracking-tight font-normal">
+              <h2 className="font-serif-display text-5xl sm:text-6xl leading-[0.92] tracking-tight uppercase font-normal">
                 Arrange a <br />
-                <span className="italic text-[#E8DFD1]">Private Viewing.</span>
+                <span className="italic normal-case text-[#E8DFD1]">Private Viewing.</span>
               </h2>
             </div>
 
             <div className="aspect-[16/10] overflow-hidden bg-[#262824]" data-reveal="clip-center">
               <div className="w-full h-full" data-reveal="scale-crop">
                 <SafeImage
-                  src="/images/hero-evening.jpg"
-                  alt="Evening facade of contemporary duplex row house"
+                  src="/images/enquiry-dusk-pavilion.jpg"
+                  alt="Warm evening architectural glow across contemporary duplex facade and courtyard"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -164,7 +166,21 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
                     <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
-                      Preferred Residence
+                      Email Address
+                    </label>
+                    <input
+                      data-testid="enquiry-email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="name@example.com"
+                      className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                      Residence Preference
                     </label>
                     <select
                       data-testid="enquiry-unit-select"
@@ -184,18 +200,20 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                       ))}
                     </select>
                   </div>
+                </div>
 
-                  <div>
-                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
-                      Preferred Visit Date
-                    </label>
-                    <input
-                      type="date"
-                      value={visitDate}
-                      onChange={(e) => setVisitDate(e.target.value)}
-                      className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] focus:outline-none focus:border-[#8C6849]"
-                    />
-                  </div>
+                <div>
+                  <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                    Enquiry Message
+                  </label>
+                  <textarea
+                    data-testid="enquiry-message"
+                    rows={2}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Share your preferred timing or questions..."
+                    className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849] resize-none"
+                  />
                 </div>
 
                 <button
@@ -213,6 +231,19 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
               </form>
             )}
           </div>
+        </div>
+
+        {/* SECTION 10 — FINAL BRAND EXPERIENCE */}
+        <div className="mt-28 md:mt-36 pt-16 border-t border-[#F3EFE7]/15 text-center" data-reveal="line">
+          <span className="font-mono-tech text-[10px] uppercase tracking-[0.3em] text-[#8C6849] block mb-4">
+            10 / A Place To Return To
+          </span>
+          <h3 className="font-serif-display text-5xl sm:text-7xl md:text-[6.5rem] leading-[0.88] tracking-[-0.03em] uppercase font-normal">
+            Monolith <span className="italic normal-case text-[#E8DFD1]">&amp; Courtyard</span>
+          </h3>
+          <p className="mt-6 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#F3EFE7]/55">
+            20 Contemporary Duplex Row Houses · Row A (A-01–A-10) &amp; Row B (B-01–B-10)
+          </p>
         </div>
       </div>
     </section>

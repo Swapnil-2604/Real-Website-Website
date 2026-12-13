@@ -8,9 +8,9 @@ const GALLERY_ITEMS = [
   {
     id: 'g1',
     num: '01',
-    title: 'Morning Elevation — Stone, Timber & Glass',
+    title: 'Geometric Facade — Stone, Timber & Glass',
     category: 'Exterior' as const,
-    image: '/images/hero-day.jpg',
+    image: '/images/arch-circular-facade.jpg',
     span: 'md:col-span-7',
     aspect: 'aspect-[16/10]',
   },
@@ -26,29 +26,29 @@ const GALLERY_ITEMS = [
   {
     id: 'g3',
     num: '03',
-    title: 'Sangamner Stone & Teak Louver Detail',
-    category: 'Details' as const,
-    image: '/images/arch-stone-timber.jpg',
+    title: 'Double-Height Staircase Atrium & Stone Wall',
+    category: 'Interior' as const,
+    image: '/images/gallery-staircase-atrium.jpg',
     span: 'md:col-span-5',
     aspect: 'aspect-[3/4]',
   },
   {
     id: 'g4',
     num: '04',
-    title: 'Internal Access Avenue & Streetscape',
+    title: 'Landscaped Community Walkway & Pocket Park',
     category: 'Exterior' as const,
-    image: '/images/arch-streetscape.jpg',
+    image: '/images/community-walkway.jpg',
     span: 'md:col-span-7 md:mt-8',
     aspect: 'aspect-[16/10]',
   },
   {
     id: 'g5',
     num: '05',
-    title: 'Courtyard Garden & Honed Stone Paving',
-    category: 'Interior' as const,
-    image: '/images/exhibition-courtyard.jpg',
-    span: 'md:col-span-6',
-    aspect: 'aspect-[4/3]',
+    title: 'Vertical Teak Louvers & Stone Cladding Detail',
+    category: 'Details' as const,
+    image: '/images/arch-timber-louver-portrait.jpg',
+    span: 'md:col-span-5',
+    aspect: 'aspect-[3/4]',
   },
   {
     id: 'g6',
@@ -56,7 +56,7 @@ const GALLERY_ITEMS = [
     title: '20-Residence Top-View Community Layout',
     category: 'Site Plan' as const,
     image: '/images/masterplan-topview.jpg',
-    span: 'md:col-span-6 md:mt-10',
+    span: 'md:col-span-7 md:mt-10',
     aspect: 'aspect-[16/10]',
   },
 ];
@@ -93,16 +93,17 @@ export function GallerySection() {
   return (
     <section
       id="gallery"
-      className="relative bg-[#F3EFE7] text-[#1B1D1A] py-24 md:py-36 border-t border-[#D9D3C7]"
+      data-nav-theme="light"
+      className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-36 border-t border-[#D9D3C7]"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9D3C7] pb-6 mb-14">
           <div>
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-2">
-              10 / Gallery
+              08 / Gallery
             </span>
-            <h2 className="font-serif-display text-4xl md:text-6xl tracking-tight font-normal">
-              Architectural <span className="italic text-[#8C6849]">Folio.</span>
+            <h2 className="font-serif-display text-4xl md:text-6xl tracking-tight uppercase font-normal">
+              Architectural <span className="italic normal-case text-[#8C6849]">Folio.</span>
             </h2>
           </div>
 

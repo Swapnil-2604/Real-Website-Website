@@ -26,6 +26,7 @@ export function FloorPlanExplorerSection() {
   return (
     <section
       id="floor-plans"
+      data-nav-theme="light"
       className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-32 border-b border-[#D9D3C7]"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10">
@@ -252,9 +253,9 @@ export function FloorPlanExplorerSection() {
               <SafeImage
                 src={
                   activeRoom.id === 'ff-balcony'
-                    ? '/images/arch-stone-timber.jpg'
+                    ? '/images/residences-balcony-terrace.jpg'
                     : activeRoom.id === 'gf-parking'
-                    ? '/images/arch-streetscape.jpg'
+                    ? '/images/reason-private-entry.jpg'
                     : activeRoom.id === 'gf-garden'
                     ? '/images/amenity-garden.jpg'
                     : '/images/interior-living.jpg'

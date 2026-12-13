@@ -1,97 +1,133 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SafeImage } from './SafeImage';
+import { prefersReducedMotion } from '../motion/motionTokens';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function ProjectIntroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const primaryImgRef = useRef<HTMLDivElement>(null);
+  const secondaryImgRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      // Independent parallax & subtle scale-settle on contrasting images
+      if (primaryImgRef.current) {
+        gsap.fromTo(
+          primaryImgRef.current,
+          { scale: 1.08, yPercent: -6 },
+          {
+            scale: 1.0,
+            yPercent: 6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      if (secondaryImgRef.current) {
+        gsap.fromTo(
+          secondaryImgRef.current,
+          { scale: 1.05, yPercent: 10 },
+          {
+            scale: 1.0,
+            yPercent: -8,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
-      id="vision"
-      className="relative bg-[#F3EFE7] text-[#1B1D1A] scroll-mt-20 pt-28 md:pt-36 pb-28 md:pb-44 overflow-hidden"
+      id="storytelling"
+      ref={sectionRef}
+      data-nav-theme="light"
+      className="relative bg-[#E8E3D9] text-[#1B1D1A] pt-28 md:pt-36 pb-28 md:pb-40 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10">
-        {/* Oversized Editorial Statement */}
-        <div className="max-w-5xl" data-reveal="line">
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-6">
-            02 / The Vision
+      {/* Rising Curved Arch Transition from Dark Hero */}
+      <div className="absolute top-0 inset-x-0 pointer-events-none leading-none -translate-y-[1px]">
+        <svg viewBox="0 0 1440 56" preserveAspectRatio="none" className="w-full h-8 md:h-14 fill-[#1B1D1A]">
+          <path d="M0,0 L1440,0 L1440,8 Q720,64 0,8 Z" />
+        </svg>
+      </div>
+
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:pl-20">
+        {/* Oversized Condensed Editorial Heading */}
+        <div className="text-center max-w-4xl mx-auto" data-reveal="line">
+          <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#8C6849] block mb-4">
+            02 / Architectural Storytelling
           </span>
-          <h2 className="font-serif-display text-5xl sm:text-7xl md:text-[5.5rem] leading-[0.93] tracking-[-0.025em] font-normal">
-            A quieter expression of{' '}
-            <span className="italic text-[#8C6849]">contemporary living.</span>
+          <h2 className="font-serif-display text-5xl sm:text-7xl md:text-[6rem] leading-[0.88] tracking-[-0.03em] uppercase font-normal">
+            Contemporary Duplex
+            <span className="block italic normal-case text-[#8C6849]">Architecture</span>
           </h2>
         </div>
 
-        {/* Architectural Hairline Divider */}
-        <div className="my-14 md:my-20 h-px w-full bg-[#D9D3C7]" data-reveal="draw" />
-
-        {/* Asymmetric Editorial Image Dialogue */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-          {/* Tall Portrait Courtyard Threshold */}
-          <div className="lg:col-span-4 lg:mt-24">
-            <div className="overflow-hidden aspect-[3/4]" data-reveal="clip">
-              <div className="w-full h-[112%] -mt-[6%]" data-parallax="10">
+        {/* Two Contrasting Architectural Proportions with Independent Parallax & Reveal Timings */}
+        <div className="mt-16 md:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Primary 16:10 Interior Frame */}
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden aspect-[16/10] bg-[#D9D3C7]" data-reveal="clip-left">
+              <div ref={primaryImgRef} className="w-full h-[112%] -mt-[6%] will-change-transform">
                 <SafeImage
-                  src="/images/exhibition-courtyard.jpg"
-                  alt="Private courtyard garden viewed through timber-framed glass doors"
+                  src="/images/interior-living.jpg"
+                  alt="Double-height duplex living space opening onto landscaped courtyard"
                   className="w-full h-full object-cover"
                 />
               </div>
             </div>
-            <div className="mt-3.5 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
-              <span>01 — Courtyard Threshold</span>
-              <span>Prototype Concept</span>
+            <div className="mt-4 flex items-baseline justify-between gap-4" data-reveal="line">
+              <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+                01 — Courtyard Living &amp; Daylight
+              </span>
+              <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#8C6849]">
+                4:3 / 16:10 Study
+              </span>
             </div>
           </div>
 
-          {/* Wide Interior + Unboxed Editorial Copy Below (Staggered Reveal + Counter-Parallax) */}
-          <div className="lg:col-span-8 lg:pl-6">
+          {/* Secondary 3:4 Portrait Material Frame (Delayed & Counter-Parallax) */}
+          <div className="lg:col-span-5 lg:mt-16">
             <div
-              className="overflow-hidden aspect-[16/10]"
-              data-reveal="clip-right"
-              data-reveal-delay="0.16"
+              className="overflow-hidden aspect-[3/4] max-w-md mx-auto lg:mx-0 bg-[#D9D3C7]"
+              data-reveal="clip"
+              data-reveal-delay="0.18"
             >
-              <div className="w-full h-[112%] -mt-[6%]" data-parallax="-6">
+              <div ref={secondaryImgRef} className="w-full h-[112%] -mt-[6%] will-change-transform">
                 <SafeImage
-                  src="/images/interior-living.jpg"
-                  alt="Duplex living space opening onto private landscaped courtyard"
+                  src="/images/story-courtyard-portrait.jpg"
+                  alt="Private landscaped courtyard viewed through floor-to-ceiling glass doors"
                   className="w-full h-full object-cover"
                 />
               </div>
             </div>
-
-            {/* Unboxed Editorial Copy & Spatial Metrics */}
-            <div
-              className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-start"
-              data-reveal="line"
-            >
-              <div className="md:col-span-7">
-                <p className="text-base md:text-lg text-[#5C5B55] leading-relaxed">
-                  Twenty private duplex row houses arranged across Row A and Row B inside a
-                  gated community—each with its own entrance, individual parking, and
-                  landscaped surroundings.
-                </p>
-              </div>
-
-              <div
-                className="md:col-span-5 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-[#D9D3C7] md:pl-8 grid grid-cols-3 gap-4"
-                data-reveal="stagger-group"
-              >
-                <div data-stagger-item="">
-                  <span className="font-serif-display text-3xl md:text-4xl block">20</span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#5C5B55]">
-                    Duplexes
-                  </span>
-                </div>
-                <div data-stagger-item="">
-                  <span className="font-serif-display text-3xl md:text-4xl block">A · B</span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#5C5B55]">
-                    Rows
-                  </span>
-                </div>
-                <div data-stagger-item="">
-                  <span className="font-serif-display text-3xl md:text-4xl block">01</span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#5C5B55]">
-                    Gate
-                  </span>
-                </div>
-              </div>
+            <div className="mt-4 max-w-md mx-auto lg:mx-0 space-y-2" data-reveal="line">
+              <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+                02 — Natural Stone, Timber &amp; Glass
+              </span>
+              <p className="text-sm text-[#5C5B55] leading-relaxed">
+                Private entrances, individual parking, and landscaped surroundings compose
+                a quieter way of residential living.
+              </p>
             </div>
           </div>
         </div>

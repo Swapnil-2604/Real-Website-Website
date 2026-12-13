@@ -9,27 +9,40 @@ interface NavbarProps {
 }
 
 const MENU_ITEMS = [
-  { id: 'vision', num: '01', label: 'The Vision', preview: '/images/interior-living.jpg' },
-  { id: 'location', num: '02', label: 'Location', preview: '/images/amenity-garden.jpg' },
-  { id: 'residences', num: '03', label: 'The Residences', preview: '/images/arch-streetscape.jpg' },
-  { id: 'masterplan', num: '04', label: 'The Masterplan', preview: '/images/masterplan-topview.jpg' },
-  { id: 'floor-plans', num: '05', label: 'Living Spaces', preview: '/images/interior-living.jpg' },
-  { id: 'amenities', num: '06', label: 'Community & Landscape', preview: '/images/amenity-gate.jpg' },
-  { id: 'architecture', num: '07', label: 'Architectural Exhibition', preview: '/images/arch-stone-timber.jpg' },
-  { id: 'gallery', num: '08', label: 'Gallery', preview: '/images/hero-day.jpg' },
-  { id: 'enquiry', num: '09', label: 'Private Consultation', preview: '/images/hero-evening.jpg' },
+  { id: 'hero', num: '01', label: 'The Opening', preview: '/images/hero-day.jpg' },
+  { id: 'storytelling', num: '02', label: 'Architectural Story', preview: '/images/interior-living.jpg' },
+  { id: 'community', num: '03', label: 'Community', preview: '/images/community-walkway.jpg' },
+  { id: 'architecture', num: '04', label: 'Architecture', preview: '/images/arch-circular-facade.jpg' },
+  { id: 'location', num: '05', label: 'Real-Life Location', preview: '/images/location-surroundings.jpg' },
+  { id: 'masterplan', num: '06', label: 'Residence Discovery', preview: '/images/masterplan-topview.jpg' },
+  { id: 'reasons', num: '07', label: 'Three Reasons', preview: '/images/reason-geometric-facade.jpg' },
+  { id: 'gallery', num: '08', label: 'Gallery', preview: '/images/residences-balcony-terrace.jpg' },
+  { id: 'enquiry', num: '09', label: 'Private Consultation', preview: '/images/enquiry-dusk-pavilion.jpg' },
 ];
 
 export function Navbar({ ready, onNavigate }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
+  const [isLightBg, setIsLightBg] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredPreview, setHoveredPreview] = useState(MENU_ITEMS[0].preview);
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const checkTheme = () => {
+      // Sample which section sits under top nav (y = 36)
+      const sections = document.querySelectorAll<HTMLElement>('[data-nav-theme]');
+      let activeTheme = 'dark';
+      sections.forEach((sec) => {
+        const r = sec.getBoundingClientRect();
+        if (r.top <= 48 && r.bottom >= 48) {
+          activeTheme = sec.dataset.navTheme || 'dark';
+        }
+      });
+      setIsLightBg(activeTheme === 'light');
+    };
+
+    checkTheme();
+    window.addEventListener('scroll', checkTheme, { passive: true });
+    return () => window.removeEventListener('scroll', checkTheme);
   }, []);
 
   useEffect(() => {
@@ -44,7 +57,7 @@ export function Navbar({ ready, onNavigate }: NavbarProps) {
         gsap.from('.menu-item-row', {
           y: 20,
           opacity: 0,
-          duration: 0.55,
+          duration: 0.5,
           stagger: 0.04,
           ease: 'power3.out',
         });
@@ -65,47 +78,68 @@ export function Navbar({ ready, onNavigate }: NavbarProps) {
 
   return (
     <>
+      {/* Persistent ERA-Style Corner Chrome */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
-          ready ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'
-        } ${
-          scrolled
-            ? 'bg-[#F3EFE7]/92 backdrop-blur-md text-[#1B1D1A] border-b border-[#D9D3C7]/70 py-3.5'
-            : 'bg-transparent text-[#F3EFE7] py-5'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-all duration-500 ${
+          ready ? 'opacity-100' : 'opacity-0'
+        } ${isLightBg ? 'text-[#1B1D1A]' : 'text-[#F3EFE7]'}`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 md:px-10 flex items-center justify-between">
-          {/* Left: Minimal Menu Trigger */}
-          <button
-            data-testid="nav-menu-btn"
-            onClick={() => setMenuOpen(true)}
-            className="text-[11px] font-mono-tech uppercase tracking-[0.22em] hover:opacity-65 transition-opacity cursor-pointer"
-          >
-            Menu
-          </button>
-
-          {/* Center: Project Identity */}
+        <div className="px-5 md:px-10 pt-5 md:pt-7 flex items-start justify-between">
+          {/* Top-Left: Rotating Circular Emblem + Monogram */}
           <button
             onClick={() => handleLink('hero')}
-            className="font-serif-display text-xl md:text-2xl tracking-tight cursor-pointer"
+            aria-label="Monolith & Courtyard Home"
+            className="pointer-events-auto relative w-14 h-14 md:w-16 md:h-16 flex items-center justify-center group cursor-pointer"
           >
-            Monolith &amp; Courtyard
+            <svg
+              viewBox="0 0 100 100"
+              className="w-full h-full animate-[spin_28s_linear_infinite] motion-reduce:animate-none"
+            >
+              <defs>
+                <path
+                  id="emblemCircle"
+                  d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                />
+              </defs>
+              <text
+                fill="currentColor"
+                fontSize="8.5"
+                fontFamily="IBM Plex Mono, monospace"
+                letterSpacing="2.4"
+              >
+                <textPath href="#emblemCircle">
+                  MONOLITH · COURTYARD · 20 ·
+                </textPath>
+              </text>
+            </svg>
+            <span className="absolute font-serif-display text-base md:text-lg">
+              M
+            </span>
           </button>
 
-          {/* Right: Understated Actions */}
-          <div className="flex items-center gap-6">
+          {/* Top-Right: Compact Stacked Actions (ERA-style) */}
+          <div className="pointer-events-auto flex flex-col items-end gap-1.5 text-right">
             <button
               onClick={() => handleLink('masterplan')}
-              className="hidden md:inline-block text-[11px] font-mono-tech uppercase tracking-[0.2em] border-b border-current/40 pb-0.5 hover:border-current transition-colors cursor-pointer"
+              className="font-serif-display text-lg md:text-xl leading-none border-b border-current pb-0.5 hover:opacity-70 transition-opacity cursor-pointer"
             >
               Select a Residence
             </button>
-            <button
-              onClick={() => handleLink('enquiry')}
-              className="text-[11px] font-mono-tech uppercase tracking-[0.2em] border-b border-current/40 pb-0.5 hover:border-current transition-colors cursor-pointer"
-            >
-              Enquire
-            </button>
+            <div className="flex items-center gap-4 mt-1">
+              <button
+                onClick={() => handleLink('enquiry')}
+                className="font-mono-tech text-[10px] uppercase tracking-[0.22em] hover:opacity-65 transition-opacity cursor-pointer"
+              >
+                Enquire
+              </button>
+              <button
+                data-testid="nav-menu-btn"
+                onClick={() => setMenuOpen(true)}
+                className="font-mono-tech text-[10px] uppercase tracking-[0.22em] hover:opacity-65 transition-opacity cursor-pointer"
+              >
+                Menu
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -119,7 +153,7 @@ export function Navbar({ ready, onNavigate }: NavbarProps) {
         >
           <div className="flex items-center justify-between border-b border-[#F3EFE7]/15 pb-5">
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#F3EFE7]/60">
-              Monolith &amp; Courtyard — Architectural Index
+              Monolith &amp; Courtyard — Index
             </span>
             <button
               data-testid="nav-close-btn"
@@ -151,13 +185,12 @@ export function Navbar({ ready, onNavigate }: NavbarProps) {
               ))}
             </nav>
 
-            {/* Desktop Menu Architectural Preview */}
             <div className="hidden lg:block lg:col-span-5">
               <div className="aspect-[4/3] overflow-hidden bg-[#262824]">
                 <img
                   src={hoveredPreview}
                   alt="Architectural preview"
-                  className="w-full h-full object-cover transition-opacity duration-300"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <p className="mt-3 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#F3EFE7]/50">
@@ -168,7 +201,7 @@ export function Navbar({ ready, onNavigate }: NavbarProps) {
 
           <div className="border-t border-[#F3EFE7]/15 pt-5 flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono-tech text-[#F3EFE7]/55">
             <span>ROW A (A-01–A-10) · ROW B (B-01–B-10)</span>
-            <span>GATED RESIDENTIAL ENCLAVE</span>
+            <span>GATED RESIDENTIAL COMMUNITY</span>
           </div>
         </div>
       )}

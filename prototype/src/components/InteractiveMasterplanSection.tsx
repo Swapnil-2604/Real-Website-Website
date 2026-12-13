@@ -90,27 +90,28 @@ export function InteractiveMasterplanSection({
   return (
     <section
       id="masterplan"
-      className="relative bg-[#F3EFE7] text-[#1B1D1A] py-24 md:py-36 border-b border-[#D9D3C7]"
+      data-nav-theme="light"
+      className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-36 border-b border-[#D9D3C7]"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10">
         {/* Editorial Lead-In */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12" data-reveal="line">
           <div className="lg:col-span-8">
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-3">
-              05 / The Masterplan
+              06 / Residence Discovery
             </span>
-            <h2 className="font-serif-display text-4xl sm:text-6xl md:text-7xl leading-[0.96] tracking-tight font-normal">
-              Site Drawing &amp;{' '}
-              <span className="italic text-[#8C6849]">Residence Selection.</span>
+            <h2 className="font-serif-display text-5xl sm:text-6xl md:text-7xl leading-[0.92] tracking-[-0.025em] uppercase font-normal">
+              Twenty Duplex{' '}
+              <span className="italic normal-case text-[#8C6849]">Residences.</span>
             </h2>
           </div>
 
           <div className="lg:col-span-4 lg:text-right">
             <p className="font-mono-tech text-xs text-[#1B1D1A]">
-              {filteredIds.size} Shown · {availableCount} of 20 Available (Sample)
+              {filteredIds.size} of 20 Shown · {availableCount} Prototype Available
             </p>
             <p className="mt-1 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#5C5B55]">
-              Sample Inventory · Pending Client Data
+              Live Inventory &amp; Areas Pending Client Verification
             </p>
           </div>
         </div>

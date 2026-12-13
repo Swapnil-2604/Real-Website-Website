@@ -65,8 +65,8 @@ export function ResidencesSection({ onSelectMasterplan }: ResidencesSectionProps
               <div className="sm:col-span-5 overflow-hidden aspect-[4/3] bg-[#262824]" data-reveal="clip-right">
                 <div className="w-full h-full" data-reveal="scale-crop">
                   <SafeImage
-                    src="/images/arch-stone-timber.jpg"
-                    alt="Natural stone cladding and vertical wooden louver detail"
+                    src="/images/residences-balcony-terrace.jpg"
+                    alt="Upper-floor glass-railed balcony terrace with warm teak timber soffit"
                     className="w-full h-full object-cover"
                   />
                 </div>
