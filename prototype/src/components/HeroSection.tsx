@@ -8,9 +8,16 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Tunable Issue 01 & Hero constants
 const HERO_END = '+=190%';
+const ARCH_START = 0.0;
+const ARCH_END = 0.2;
 const ARCH_INITIAL_CLIP = 'inset(88% 43% 0% 43% round 999px 999px 0 0)';
 const ARCH_FINAL_CLIP = 'inset(0% 0% 0% 0% round 0px)';
+const ARCH_EASE = 'power2.inOut';
+const HERO_IMAGE_INITIAL_SCALE = 1.14;
+const HERO_IMAGE_SETTLED_SCALE = 1.03;
 const PORTAL_REVEAL_AT = 0.76;
+const PORTAL_INITIAL_CLIP = 'circle(0% at 50% 108%)';
+const PORTAL_FINAL_CLIP = 'circle(135% at 50% 50%)';
 
 interface HeroSectionProps {
   ready: boolean;
@@ -19,6 +26,9 @@ interface HeroSectionProps {
 
 export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
   const [mood, setMood] = useState<'day' | 'evening'>('day');
+  const reducedMotion = prefersReducedMotion();
+  const isDesktopInitial =
+    typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
   const sectionRef = useRef<HTMLElement>(null);
   const archPortalRef = useRef<HTMLDivElement>(null);
   const heroMediaRef = useRef<HTMLDivElement>(null);
@@ -45,7 +55,7 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
         scale: 0.96,
       });
       gsap.set(portalOutRef.current, {
-        clipPath: 'circle(0% at 50% 108%)',
+        clipPath: PORTAL_INITIAL_CLIP,
         autoAlpha: 0,
       });
 
@@ -77,37 +87,36 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
         },
       });
 
-      // 0.00 -> 0.18: Title Exit + Flanking Label Split (autoAlpha prevents bleed-through)
+      // 0.00 -> 0.20: Title Exit + Smooth Bottom-Center Arch Emergence + Scale Settle (1.14 -> 1.03)
       tl.fromTo(
         heroTitleGroupRef.current,
         { yPercent: 0, autoAlpha: 1 },
-        { yPercent: -45, autoAlpha: 0, duration: 0.16, ease: 'power2.inOut' },
-        0
+        { yPercent: -45, autoAlpha: 0, duration: 0.14, ease: 'power2.inOut' },
+        ARCH_START
       )
         .fromTo(
           heroScrollCueRef.current,
           { autoAlpha: 1, y: 0 },
-          { autoAlpha: 0, y: 16, duration: 0.12, ease: 'power2.in' },
-          0
+          { autoAlpha: 0, y: 16, duration: 0.1, ease: 'power2.in' },
+          ARCH_START
         )
         .fromTo(
           heroLeftLabelRef.current,
           { x: 0, autoAlpha: 1 },
-          { x: -48, autoAlpha: 0, duration: 0.18, ease: 'power2.out' },
-          0
+          { x: -48, autoAlpha: 0, duration: 0.14, ease: 'power2.out' },
+          ARCH_START
         )
         .fromTo(
           heroRightLabelRef.current,
           { x: 0, autoAlpha: 1 },
-          { x: 48, autoAlpha: 0, duration: 0.18, ease: 'power2.out' },
-          0
+          { x: 48, autoAlpha: 0, duration: 0.14, ease: 'power2.out' },
+          ARCH_START
         )
-        // 0.06 -> 0.44: Smooth Bottom-Center Arch Portal Emergence to Full-Bleed
         .fromTo(
           archPortalRef.current,
           { autoAlpha: 0 },
-          { autoAlpha: 1, duration: 0.06, ease: 'none' },
-          0.06
+          { autoAlpha: 1, duration: 0.04, ease: 'none' },
+          ARCH_START
         )
         .fromTo(
           archPortalRef.current,
@@ -118,22 +127,32 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
           {
             clipPath: ARCH_FINAL_CLIP,
             scale: 1,
-            duration: 0.38,
-            ease: 'power2.inOut',
+            duration: ARCH_END - ARCH_START,
+            ease: ARCH_EASE,
           },
-          0.06
+          ARCH_START
         )
         .fromTo(
           heroMediaRef.current,
-          { scale: 1.08, yPercent: -4 },
-          { scale: 1.0, yPercent: 4, duration: 0.64, ease: 'none' },
-          0.14
+          { scale: HERO_IMAGE_INITIAL_SCALE, yPercent: -4 },
+          {
+            scale: HERO_IMAGE_SETTLED_SCALE,
+            yPercent: -1,
+            duration: ARCH_END - ARCH_START,
+            ease: ARCH_EASE,
+          },
+          ARCH_START
+        )
+        .to(
+          heroMediaRef.current,
+          { scale: 1.0, yPercent: 4, duration: 0.54, ease: 'none' },
+          ARCH_END
         )
         .fromTo(
           moodControlsRef.current,
           { opacity: 0, y: 12 },
           { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
-          0.22
+          ARCH_END
         )
         // 0.46 -> 0.76: Pinned Travertine Floating Editorial Card + Action Pill
         .fromTo(
@@ -161,8 +180,8 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
         // PORTAL_REVEAL_AT -> 1.00: Populated Rising Travertine Portal Dome (hidden until PORTAL_REVEAL_AT)
         .fromTo(
           portalOutRef.current,
-          { autoAlpha: 0, clipPath: 'circle(0% at 50% 108%)' },
-          { autoAlpha: 1, clipPath: 'circle(135% at 50% 50%)', duration: 0.24, ease: 'power2.inOut' },
+          { autoAlpha: 0, clipPath: PORTAL_INITIAL_CLIP },
+          { autoAlpha: 1, clipPath: PORTAL_FINAL_CLIP, duration: 0.24, ease: 'power2.inOut' },
           PORTAL_REVEAL_AT
         )
         .fromTo(
@@ -187,8 +206,12 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
       {/* Subtle Architectural Hairline Perimeter Frame */}
       <div className="pointer-events-none absolute inset-4 md:inset-7 border border-[#F3EFE7]/12 z-20" />
 
-      {/* Desktop Initial Full-Bleed Basalt Architectural Title Stage (z-10, below archPortal z-20) */}
-      <div className="hidden lg:flex relative z-10 h-full max-w-[1440px] mx-auto px-10 flex-col items-center justify-center pointer-events-none">
+      {/* Desktop Initial Full-Bleed Basalt Architectural Title Stage (hidden until Preloader completes so zero bleed occurs) */}
+      <div
+        className={`hidden lg:flex relative z-10 h-full max-w-[1440px] mx-auto px-10 flex-col items-center justify-center pointer-events-none transition-opacity duration-300 ${
+          ready ? 'opacity-100 visible' : 'opacity-0 invisible'
+        }`}
+      >
         <div ref={heroTitleGroupRef} className="w-full grid grid-cols-12 items-center">
           <span
             ref={heroLeftLabelRef}
@@ -227,9 +250,14 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Arch Portal Media Layer (z-20 above title stage z-10 | Mobile Full-Bleed) */}
+      {/* Arch Portal Media Layer (z-20 above title stage z-10 | Mobile & Reduced-Motion Full-Bleed) */}
       <div
         ref={archPortalRef}
+        style={
+          isDesktopInitial && !reducedMotion
+            ? { clipPath: ARCH_INITIAL_CLIP, visibility: 'hidden', opacity: 0 }
+            : undefined
+        }
         className="absolute inset-0 z-20 overflow-hidden bg-[#1B1D1A] will-change-[clip-path,transform,opacity]"
       >
         <div ref={heroMediaRef} className="absolute inset-0 will-change-transform">
@@ -264,7 +292,11 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#1B1D1A]/85 via-[#1B1D1A]/20 to-[#1B1D1A]/35" />
 
         {/* Mobile & Reduced-Motion Hero Typography */}
-        <div className="lg:hidden relative z-10 h-full max-w-[1440px] mx-auto px-5 md:px-10 pt-24 pb-10 flex flex-col justify-between">
+        <div
+          className={`${
+            reducedMotion ? 'flex' : 'lg:hidden flex'
+          } relative z-10 h-full max-w-[1440px] mx-auto px-5 md:px-10 pt-24 pb-10 flex-col justify-between`}
+        >
           <div className="h-4" />
           <div className="max-w-xl">
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#E8DFD1]/85 mb-3">
@@ -382,10 +414,11 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
           Explore Masterplan ↓
         </button>
 
-        {/* 0.76 -> 1.00: Populated Rising Travertine Portal Dome (Inner Copy Permanently Opacity 1) */}
+        {/* PORTAL_REVEAL_AT -> 1.00: Populated Rising Travertine Portal Dome */}
         <div
           ref={portalOutRef}
           aria-hidden="true"
+          style={{ clipPath: PORTAL_INITIAL_CLIP, visibility: 'hidden' }}
           className="hidden lg:flex absolute inset-0 bg-[#F3EFE7] z-40 items-center justify-center pointer-events-none"
         >
           <div ref={portalInnerRef} className="max-w-2xl px-6 text-center">
