@@ -80,8 +80,8 @@ export function ProjectIntroSection() {
     <section
       id="storytelling"
       ref={sectionRef}
-      data-nav-theme="light"
-      className="relative -mt-[2px] bg-[#E8E3D9] text-[#1B1D1A] pt-28 md:pt-36 pb-28 md:pb-40 overflow-hidden"
+      data-nav-theme="dark"
+      className="relative -mt-[2px] bg-[#1B1D1A] text-[#F3EFE7] pt-28 md:pt-36 pb-28 md:pb-40 overflow-hidden"
     >
       {/* Mobile/Tablet (< lg): Rising Curved Arch Transition from Dark Hero */}
       <div className="lg:hidden absolute top-0 inset-x-0 pointer-events-none leading-none -translate-y-[1px]">
@@ -90,10 +90,10 @@ export function ProjectIntroSection() {
         </svg>
       </div>
 
-      {/* Desktop (>= lg): Seamless Travertine (#F3EFE7) to Drafting (#E8E3D9) Handoff */}
+      {/* Desktop (>= lg): Seamless Dark Transition */}
       <div
         aria-hidden="true"
-        className="hidden lg:block absolute top-0 inset-x-0 h-20 pointer-events-none bg-gradient-to-b from-[#F3EFE7] to-transparent"
+        className="hidden lg:block absolute top-0 inset-x-0 h-20 pointer-events-none bg-gradient-to-b from-[#1B1D1A] to-transparent"
       />
 
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:pl-20">
@@ -118,7 +118,7 @@ export function ProjectIntroSection() {
         <div className="mt-16 md:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Primary 16:10 Interior Frame */}
           <div className="lg:col-span-7">
-            <div className="overflow-hidden aspect-[16/10] bg-[#D9D3C7]" data-reveal="clip-left">
+            <div className="overflow-hidden aspect-[16/10] bg-[#262824]" data-reveal="clip-left">
               <div ref={primaryImgRef} className="w-full h-[112%] -mt-[6%] will-change-transform">
                 <SafeImage
                   src="/images/interior-living.jpg"
@@ -128,7 +128,7 @@ export function ProjectIntroSection() {
               </div>
             </div>
             <div className="mt-4 flex items-baseline justify-between gap-4" data-reveal="line">
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+              <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F3EFE7]/60">
                 01 — Courtyard Living &amp; Daylight
               </span>
               <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#8C6849]">
@@ -140,7 +140,7 @@ export function ProjectIntroSection() {
           {/* Secondary 3:4 Portrait Material Frame (Delayed & Counter-Parallax) */}
           <div className="lg:col-span-5 lg:mt-16">
             <div
-              className="overflow-hidden aspect-[3/4] max-w-md mx-auto lg:mx-0 bg-[#D9D3C7]"
+              className="overflow-hidden aspect-[3/4] max-w-md mx-auto lg:mx-0 bg-[#262824]"
               data-reveal="clip"
               data-reveal-delay="0.18"
             >
@@ -153,10 +153,10 @@ export function ProjectIntroSection() {
               </div>
             </div>
             <div className="mt-4 max-w-md mx-auto lg:mx-0 space-y-2" data-reveal="line">
-              <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+              <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F3EFE7]/60">
                 02 — Natural Stone, Timber &amp; Glass
               </span>
-              <p className="text-sm text-[#5C5B55] leading-relaxed">
+              <p className="text-sm text-[#F3EFE7]/70 leading-relaxed">
                 Private entrances, individual parking, and landscaped surroundings compose
                 a quieter way of residential living.
               </p>

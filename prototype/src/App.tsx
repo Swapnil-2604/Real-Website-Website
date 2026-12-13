@@ -104,7 +104,7 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#1B1D1A] text-[#1B1D1A]">
+    <div className="min-h-screen bg-[#1B1D1A] text-[#F3EFE7]">
       {!ready && <Preloader onComplete={() => setReady(true)} />}
 
       <Navbar ready={ready} onNavigate={scrollToSection} />

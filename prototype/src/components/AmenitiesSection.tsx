@@ -39,13 +39,13 @@ export function AmenitiesSection() {
     <section
       id="community"
       ref={sectionRef}
-      data-nav-theme="light"
-      className="relative bg-[#F3EFE7] text-[#1B1D1A] py-28 md:py-40 overflow-hidden"
+      data-nav-theme="dark"
+      className="relative bg-[#1B1D1A] text-[#F3EFE7] py-28 md:py-40 overflow-hidden border-t border-[#F3EFE7]/10"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         {/* ERA "The Concept" Centered Monumental Uppercase Thesis */}
         <div className="max-w-4xl mx-auto text-center">
-          <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#5C5B55] block mb-6">
+          <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#8C6849] block mb-6">
             03 / Community Experience
           </span>
           <h2 className="font-serif-display text-4xl sm:text-6xl md:text-[4.25rem] leading-[0.98] tracking-[-0.02em] uppercase font-normal">
@@ -58,7 +58,7 @@ export function AmenitiesSection() {
               </span>
             </span>
           </h2>
-          <p className="mt-8 text-sm md:text-base text-[#5C5B55] max-w-lg mx-auto leading-relaxed">
+          <p className="mt-8 text-sm md:text-base text-[#F3EFE7]/70 max-w-lg mx-auto leading-relaxed">
             A private gated community comprising twenty contemporary duplex row houses across
             Row A and Row B—connected by an internal avenue, individual parking bays, and
             landscaped surroundings.
@@ -77,7 +77,7 @@ export function AmenitiesSection() {
                 />
               </div>
             </div>
-            <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+            <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F3EFE7]/60">
               01 — Internal Avenue &amp; Private Entrances
             </span>
           </div>
@@ -92,7 +92,7 @@ export function AmenitiesSection() {
                 />
               </div>
             </div>
-            <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+            <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F3EFE7]/60">
               02 — Gated Entrance &amp; Perimeter Landscaping
             </span>
           </div>

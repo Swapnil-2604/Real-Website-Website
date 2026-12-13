@@ -47,10 +47,10 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-travertine);
+  background: #1B1D1A;
 }
 ::-webkit-scrollbar-thumb {
-  background: #BDB5A7;
+  background: #3A3D37;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {

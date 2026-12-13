@@ -66,8 +66,8 @@ export function ThreeReasonsSection() {
     <section
       id="reasons"
       ref={sectionRef}
-      data-nav-theme="light"
-      className="relative bg-[#F3EFE7] text-[#1B1D1A] py-28 md:py-36 border-t border-[#D9D3C7]"
+      data-nav-theme="dark"
+      className="relative bg-[#1B1D1A] text-[#F3EFE7] py-28 md:py-36 border-t border-[#F3EFE7]/10"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         <div className="max-w-4xl mb-16 md:mb-24">
@@ -79,7 +79,7 @@ export function ThreeReasonsSection() {
               <span className="js-split-line block">Why Monolith</span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span className="js-split-line block italic normal-case text-[#8C6849]">
+              <span className="js-split-line block italic normal-case text-[#E8DFD1]">
                 &amp; Courtyard
               </span>
             </span>
@@ -90,7 +90,7 @@ export function ThreeReasonsSection() {
           {REASONS.map((item, idx) => (
             <article
               key={item.num}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center border-t border-[#D9D3C7] pt-12"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center border-t border-[#F3EFE7]/15 pt-12"
             >
               <div className="lg:col-span-2" data-reveal="line">
                 <span className="font-serif-display text-6xl md:text-7xl text-[#8C6849]">
@@ -102,13 +102,13 @@ export function ThreeReasonsSection() {
                 <h3 className="font-serif-display text-3xl md:text-4xl uppercase font-normal">
                   {item.title}
                 </h3>
-                <p className="mt-4 text-sm md:text-base text-[#5C5B55] leading-relaxed">
+                <p className="mt-4 text-sm md:text-base text-[#F3EFE7]/70 leading-relaxed">
                   {item.description}
                 </p>
               </div>
 
               <div
-                className="lg:col-span-6 overflow-hidden aspect-[16/10] bg-[#E8E3D9]"
+                className="lg:col-span-6 overflow-hidden aspect-[16/10] bg-[#262824]"
                 data-reveal={idx % 2 === 0 ? 'clip-left' : 'clip-right'}
               >
                 <div className="w-full h-[112%] -mt-[6%]" data-parallax="8">

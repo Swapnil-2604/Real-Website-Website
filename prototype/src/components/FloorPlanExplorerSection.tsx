@@ -34,23 +34,23 @@ export function FloorPlanExplorerSection() {
   return (
     <section
       id="floor-plans"
-      data-nav-theme="light"
-      className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-32 border-b border-[#D9D3C7]"
+      data-nav-theme="dark"
+      className="relative bg-[#1B1D1A] text-[#F3EFE7] py-24 md:py-32 border-b border-[#F3EFE7]/10"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9D3C7] pb-6 mb-12" data-reveal="line">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#F3EFE7]/15 pb-6 mb-12" data-reveal="line">
           <div>
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-2">
               07 / Living Spaces
             </span>
             <h2 className="font-serif-display text-4xl md:text-6xl tracking-tight font-normal">
               Two Levels of{' '}
-              <span className="italic text-[#8C6849]">Light &amp; Flow.</span>
+              <span className="italic text-[#E8DFD1]">Light &amp; Flow.</span>
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-6">
-            <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#5C5B55]">
+            <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#F3EFE7]/55">
               {PROJECT_DATA.floorPlans.status === 'illustrative'
                 ? 'Illustrative Prototype · Pending Client CAD'
                 : 'Verified CAD Plan'}
@@ -60,7 +60,7 @@ export function FloorPlanExplorerSection() {
               data-testid="floor-zoom-open"
               onClick={() => setZoomOpen(true)}
               aria-label={`Inspect ${level} schematic plan`}
-              className="inline-flex items-center gap-1.5 text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#8C6849] hover:text-[#1B1D1A] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#8C6849] hover:text-[#F3EFE7] transition-colors cursor-pointer"
             >
               <ZoomIn className="w-3.5 h-3.5" />
               <span>Inspect Plan</span>
@@ -73,8 +73,8 @@ export function FloorPlanExplorerSection() {
                   onClick={() => handleLevelChange(lvl)}
                   className={`text-xs font-mono-tech uppercase tracking-[0.16em] pb-1 border-b-2 cursor-pointer transition-colors ${
                     level === lvl
-                      ? 'border-[#1B1D1A] text-[#1B1D1A] font-medium'
-                      : 'border-transparent text-[#5C5B55] hover:text-[#1B1D1A]'
+                      ? 'border-[#8C6849] text-[#F3EFE7] font-medium'
+                      : 'border-transparent text-[#F3EFE7]/55 hover:text-[#F3EFE7]'
                   }`}
                 >
                   {lvl}
@@ -288,23 +288,23 @@ export function FloorPlanExplorerSection() {
             <div>
               <div className="flex items-center justify-between text-[11px] font-mono-tech uppercase tracking-[0.18em]">
                 <span className="text-[#8C6849]">{activeRoom.level}</span>
-                <span className="text-[#5C5B55]">{activeRoom.sampleDimensions}</span>
+                <span className="text-[#F3EFE7]/55">{activeRoom.sampleDimensions}</span>
               </div>
               <h3 className="mt-2 font-serif-display text-3xl md:text-4xl" data-testid="active-room-name">
                 {activeRoom.name}
               </h3>
-              <p className="mt-2 text-sm text-[#5C5B55] leading-relaxed">
+              <p className="mt-2 text-sm text-[#F3EFE7]/70 leading-relaxed">
                 {activeRoom.description}
               </p>
             </div>
 
-            <div className="border-t border-[#D9D3C7] divide-y divide-[#D9D3C7]">
+            <div className="border-t border-[#F3EFE7]/15 divide-y divide-[#F3EFE7]/15">
               {rooms.map((room, idx) => (
                 <button
                   key={room.id}
                   onClick={() => setSelectedRoomId(room.id)}
                   className={`w-full py-3 flex items-center justify-between text-left cursor-pointer transition-colors ${
-                    room.id === activeRoom.id ? 'text-[#1B1D1A] font-medium' : 'text-[#5C5B55] hover:text-[#1B1D1A]'
+                    room.id === activeRoom.id ? 'text-[#F3EFE7] font-medium' : 'text-[#F3EFE7]/55 hover:text-[#F3EFE7]'
                   }`}
                 >
                   <span className="text-xs">{room.name}</span>
