@@ -440,22 +440,23 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
           Explore Masterplan ↓
         </button>
 
-        {/* PORTAL_REVEAL_AT -> 1.00: Populated Rising Travertine Portal Dome */}
-        <div
-          ref={portalOutRef}
-          aria-hidden="true"
-          style={{ clipPath: PORTAL_INITIAL_CLIP, visibility: 'hidden' }}
-          className="hidden lg:flex absolute inset-0 bg-[#F3EFE7] z-40 items-center justify-center pointer-events-none"
-        >
-          <div ref={portalInnerRef} className="max-w-2xl px-6 text-center">
-            <span className="font-mono-tech text-[11px] tracking-[0.24em] uppercase text-[#8C6849] block mb-4">
-              20 Private Duplex Residences
-            </span>
-            <p className="font-serif-display text-4xl md:text-6xl text-[#1B1D1A] leading-[1.08] font-normal">
-              Crafted in Stone, <span className="italic text-[#8C6849]">Teak &amp; Light</span>
-            </p>
-            <div className="w-14 h-px bg-[#8C6849]/50 mx-auto mt-6" />
-          </div>
+      </div>
+
+      {/* PORTAL_REVEAL_AT -> 1.00: Populated Rising Travertine Portal Dome */}
+      <div
+        ref={portalOutRef}
+        aria-hidden="true"
+        style={{ clipPath: PORTAL_INITIAL_CLIP, visibility: 'hidden' }}
+        className="hidden lg:flex absolute -inset-[2px] bg-[#F3EFE7] z-40 items-center justify-center pointer-events-none"
+      >
+        <div ref={portalInnerRef} className="max-w-2xl px-6 text-center">
+          <span className="font-mono-tech text-[11px] tracking-[0.24em] uppercase text-[#8C6849] block mb-4">
+            20 Private Duplex Residences
+          </span>
+          <p className="font-serif-display text-4xl md:text-6xl text-[#1B1D1A] leading-[1.08] font-normal">
+            Crafted in Stone, <span className="italic text-[#8C6849]">Teak &amp; Light</span>
+          </p>
+          <div className="w-14 h-px bg-[#8C6849]/50 mx-auto mt-6" />
         </div>
       </div>
     </section>

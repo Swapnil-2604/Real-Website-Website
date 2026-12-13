@@ -81,14 +81,20 @@ export function ProjectIntroSection() {
       id="storytelling"
       ref={sectionRef}
       data-nav-theme="light"
-      className="relative -mt-px bg-[#E8E3D9] text-[#1B1D1A] pt-28 md:pt-36 pb-28 md:pb-40 overflow-hidden"
+      className="relative -mt-[2px] bg-[#E8E3D9] text-[#1B1D1A] pt-28 md:pt-36 pb-28 md:pb-40 overflow-hidden"
     >
-      {/* Rising Curved Arch Transition from Dark Hero */}
-      <div className="absolute top-0 inset-x-0 pointer-events-none leading-none -translate-y-[1px]">
+      {/* Mobile/Tablet (< lg): Rising Curved Arch Transition from Dark Hero */}
+      <div className="lg:hidden absolute top-0 inset-x-0 pointer-events-none leading-none -translate-y-[1px]">
         <svg viewBox="0 0 1440 56" preserveAspectRatio="none" className="w-full h-8 md:h-14 fill-[#1B1D1A]">
           <path d="M0,0 L1440,0 L1440,8 Q720,64 0,8 Z" />
         </svg>
       </div>
+
+      {/* Desktop (>= lg): Seamless Travertine (#F3EFE7) to Drafting (#E8E3D9) Handoff */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute top-0 inset-x-0 h-20 pointer-events-none bg-gradient-to-b from-[#F3EFE7] to-transparent"
+      />
 
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:pl-20">
         {/* Oversized Condensed Editorial Heading */}
