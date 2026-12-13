@@ -2,6 +2,7 @@ import { useState, type ImgHTMLAttributes } from 'react';
 
 interface SafeImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   fallbackLabel?: string;
+  priority?: boolean;
 }
 
 export function SafeImage({
@@ -9,6 +10,9 @@ export function SafeImage({
   alt,
   className = '',
   fallbackLabel = 'Architectural Render',
+  priority = false,
+  loading,
+  sizes = '(max-width: 768px) 100vw, 1344px',
   ...props
 }: SafeImageProps) {
   const [errored, setErrored] = useState(false);
@@ -28,16 +32,38 @@ export function SafeImage({
     );
   }
 
+  const localMatch = typeof src === 'string' && /^\/images\/([^/]+)\.jpg$/i.exec(src);
+  const base = localMatch ? `/images/${localMatch[1]}` : null;
+  const resolvedLoading = priority ? 'eager' : loading ?? 'lazy';
+
   return (
     <div className="relative w-full h-full bg-[#262824]/10 overflow-hidden">
-      <img
-        src={src}
-        alt={alt}
-        decoding="async"
-        onError={() => setErrored(true)}
-        className={className}
-        {...props}
-      />
+      <picture className="block w-full h-full">
+        {base && (
+          <>
+            <source
+              type="image/avif"
+              srcSet={`${base}-640.avif 640w, ${base}.avif 1344w`}
+              sizes={sizes}
+            />
+            <source
+              type="image/webp"
+              srcSet={`${base}-640.webp 640w, ${base}.webp 1344w`}
+              sizes={sizes}
+            />
+          </>
+        )}
+        <img
+          src={src}
+          alt={alt}
+          loading={resolvedLoading}
+          fetchPriority={priority ? 'high' : undefined}
+          decoding="async"
+          onError={() => setErrored(true)}
+          className={className}
+          {...props}
+        />
+      </picture>
     </div>
   );
 }

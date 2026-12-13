@@ -1,5 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { RESIDENCES } from '../data/residences';
+import {
+  submitEnquiry,
+  validateEnquiry,
+  type EnquirySubmissionResult,
+  type EnquiryValidationErrors,
+} from '../services/enquiryService';
 import { ArrowUpRight, CheckCircle2, MessageCircle } from 'lucide-react';
 import { SafeImage } from './SafeImage';
 
@@ -14,20 +20,42 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [website, setWebsite] = useState('');
+  const [errors, setErrors] = useState<EnquiryValidationErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [result, setResult] = useState<EnquirySubmissionResult | null>(null);
 
   useEffect(() => {
     if (preferredUnitId) {
       setUnit(preferredUnitId);
       setIntent('pricing');
-      setSubmitted(false);
+      setResult(null);
     }
   }, [preferredUnitId]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
-    setSubmitted(true);
+    if (submitting) return;
+    const payload = { intent, unit, name, phone, email, message, website };
+    const nextErrors = validateEnquiry(payload);
+    setErrors(nextErrors);
+    setSubmitError(null);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      const res = await submitEnquiry(payload);
+      setResult(res);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit enquiry right now. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -85,27 +113,37 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
               or Row B. Verified floor plans and specifications are shared upon consultation.
             </p>
 
-            {submitted ? (
+            {result ? (
               <div data-testid="enquiry-confirmation" className="py-12 border-t border-b border-[#F3EFE7]/20 space-y-4">
                 <CheckCircle2 className="w-10 h-10 text-[#4A5D4E]" />
                 <h3 className="font-serif-display text-3xl">
-                  Consultation Logged (Prototype)
+                  {result.delivered ? 'Enquiry Received' : 'Consultation Logged (Prototype)'}
                 </h3>
                 <p className="text-sm text-[#F3EFE7]/75 max-w-md">
-                  Thank you, <span className="text-[#F3EFE7]">{name}</span>. Your{' '}
-                  {intent === 'pricing' ? 'pricing request' : 'private viewing'} for{' '}
-                  <span className="font-mono-tech text-[#E8DFD1]">{unit}</span> has been
-                  recorded in this prototype.
+                  Thank you, <span className="text-[#F3EFE7]">{name}</span>.{' '}
+                  {result.message} Reference:{' '}
+                  <span className="font-mono-tech text-[#E8DFD1]">{result.referenceId}</span> ({unit}).
                 </p>
                 <button
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => setResult(null)}
                   className="text-xs font-mono-tech uppercase tracking-[0.18em] border-b border-[#F3EFE7]/50 pb-1 cursor-pointer"
                 >
                   Submit Another Request
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8">
+              <form onSubmit={handleSubmit} noValidate className="space-y-8">
+                {/* Honeypot anti-spam field */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  className="hidden"
+                />
                 <div className="flex gap-6 border-b border-[#F3EFE7]/15 pb-3">
                   <button
                     type="button"
@@ -140,11 +178,20 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                       data-testid="enquiry-name"
                       type="text"
                       required
+                      aria-invalid={Boolean(errors.name)}
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
+                      }}
                       placeholder="Your name"
                       className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849]"
                     />
+                    {errors.name && (
+                      <p role="alert" data-testid="enquiry-error-name" className="mt-1.5 text-xs text-[#E8DFD1]">
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -155,11 +202,20 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                       data-testid="enquiry-phone"
                       type="tel"
                       required
+                      aria-invalid={Boolean(errors.phone)}
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
+                      }}
                       placeholder="+91 98XXX XXXXX"
                       className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849]"
                     />
+                    {errors.phone && (
+                      <p role="alert" data-testid="enquiry-error-phone" className="mt-1.5 text-xs text-[#E8DFD1]">
+                        {errors.phone}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -171,11 +227,20 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                     <input
                       data-testid="enquiry-email"
                       type="email"
+                      aria-invalid={Boolean(errors.email)}
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+                      }}
                       placeholder="name@example.com"
                       className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849]"
                     />
+                    {errors.email && (
+                      <p role="alert" data-testid="enquiry-error-email" className="mt-1.5 text-xs text-[#E8DFD1]">
+                        {errors.email}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -216,10 +281,17 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                   />
                 </div>
 
+                {submitError && (
+                  <p role="alert" className="text-xs text-[#E8DFD1]">
+                    {submitError}
+                  </p>
+                )}
+
                 <button
                   data-testid="enquiry-submit"
                   type="submit"
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#F3EFE7] text-[#1B1D1A] text-xs font-mono-tech uppercase tracking-[0.18em] hover:bg-[#8C6849] hover:text-[#F3EFE7] transition-colors cursor-pointer"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#F3EFE7] text-[#1B1D1A] text-xs font-mono-tech uppercase tracking-[0.18em] hover:bg-[#8C6849] hover:text-[#F3EFE7] transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <span>
                     {intent === 'pricing'

@@ -118,6 +118,8 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
               src="/images/hero-day.jpg"
               alt="Contemporary duplex row house in morning daylight"
               className="w-full h-full object-cover"
+              priority
+              sizes="100vw"
             />
           </div>
           <div
@@ -129,6 +131,8 @@ export function HeroSection({ ready, onExploreMasterplan }: HeroSectionProps) {
               src="/images/hero-evening.jpg"
               alt="Contemporary duplex row house at evening"
               className="w-full h-full object-cover"
+              priority
+              sizes="100vw"
             />
           </div>
 

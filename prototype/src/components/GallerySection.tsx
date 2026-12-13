@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import { SafeImage } from './SafeImage';
 
 type GalleryCategory = 'All' | 'Exterior' | 'Interior' | 'Details' | 'Site Plan';
@@ -74,11 +75,14 @@ export function GallerySection() {
   );
 
   const activeItem = lightboxIdx !== null ? items[lightboxIdx] : null;
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const closeLightbox = useCallback(() => setLightboxIdx(null), []);
+
+  useFocusTrap(lightboxIdx !== null, lightboxRef, closeLightbox);
 
   useEffect(() => {
     if (lightboxIdx === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIdx(null);
       if (e.key === 'ArrowRight')
         setLightboxIdx((prev) => (prev !== null ? (prev + 1) % items.length : null));
       if (e.key === 'ArrowLeft')
@@ -161,6 +165,10 @@ export function GallerySection() {
       {/* Fullscreen Lightbox */}
       {activeItem && lightboxIdx !== null && (
         <div
+          ref={lightboxRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Gallery image lightbox"
           data-testid="gallery-lightbox"
           className="fixed inset-0 z-[95] bg-[#1B1D1A]/96 backdrop-blur-md flex flex-col justify-between p-6"
           onClick={() => setLightboxIdx(null)}

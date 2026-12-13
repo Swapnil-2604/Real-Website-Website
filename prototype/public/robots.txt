@@ -1,0 +1,4 @@
+# Staging / Pre-Launch Configuration
+# Replace Disallow: / with Allow: / and Sitemap URL upon client production sign-off.
+User-agent: *
+Disallow: /

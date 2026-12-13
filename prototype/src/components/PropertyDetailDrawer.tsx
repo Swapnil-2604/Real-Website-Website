@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Residence } from '../data/residences';
 import { ArrowUpRight, Check, Scale, X } from 'lucide-react';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import { SafeImage } from './SafeImage';
 
 interface PropertyDetailDrawerProps {
@@ -20,15 +21,9 @@ export function PropertyDetailDrawer({
 }: PropertyDetailDrawerProps) {
   const [floorTab, setFloorTab] = useState<'Ground Floor' | 'First Floor'>('Ground Floor');
   const [mediaTab, setMediaTab] = useState<'Exterior' | 'Interior' | 'Streetscape'>('Exterior');
+  const drawerAsideRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    if (!unit) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [unit, onClose]);
+  useFocusTrap(Boolean(unit), drawerAsideRef, onClose);
 
   if (!unit) return null;
 
@@ -46,6 +41,9 @@ export function PropertyDetailDrawer({
       onClick={onClose}
     >
       <aside
+        ref={drawerAsideRef}
+        role="dialog"
+        aria-modal="true"
         className="relative w-full max-w-xl h-full bg-[#F3EFE7] text-[#1B1D1A] border-l border-[#D9D3C7] overflow-y-auto flex flex-col justify-between shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         aria-label={`Property details for Residence ${unit.id}`}
@@ -62,7 +60,7 @@ export function PropertyDetailDrawer({
                   Residence {unit.id}
                 </h3>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech border border-[#4A5D4E]/35 bg-[#4A5D4E]/15 text-[#2F4033]">
-                  {unit.status}
+                  Prototype: {unit.status}
                 </span>
               </div>
             </div>
