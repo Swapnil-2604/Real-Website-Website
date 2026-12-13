@@ -90,8 +90,8 @@ export function InteractiveMasterplanSection({
   return (
     <section
       id="masterplan"
-      data-nav-theme="light"
-      className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-36 border-b border-[#D9D3C7]"
+      data-nav-theme="dark"
+      className="relative bg-[#1B1D1A] text-[#F3EFE7] py-24 md:py-36 border-b border-[#F3EFE7]/10"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         {/* Editorial Lead-In */}
@@ -102,22 +102,22 @@ export function InteractiveMasterplanSection({
             </span>
             <h2 className="font-serif-display text-5xl sm:text-6xl md:text-7xl leading-[0.92] tracking-[-0.025em] uppercase font-normal">
               Twenty Duplex{' '}
-              <span className="italic normal-case text-[#8C6849]">Residences.</span>
+              <span className="italic normal-case text-[#E8DFD1]">Residences.</span>
             </h2>
           </div>
 
           <div className="lg:col-span-4 lg:text-right">
-            <p className="font-mono-tech text-xs text-[#1B1D1A]">
+            <p className="font-mono-tech text-xs text-[#F3EFE7]">
               {filteredIds.size} of 20 Shown · {availableCount} Prototype Available
             </p>
-            <p className="mt-1 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#5C5B55]">
+            <p className="mt-1 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#F3EFE7]/55">
               Live Inventory &amp; Areas Pending Client Verification
             </p>
           </div>
         </div>
 
         {/* Sleek Editorial Underline Filter Bar (No Pill Clutter) */}
-        <div className="flex flex-wrap items-center justify-between gap-6 border-t border-b border-[#D9D3C7] py-4 mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-6 border-t border-b border-[#F3EFE7]/15 py-4 mb-8">
           <div className="flex flex-wrap items-center gap-6">
             {/* Row Filter */}
             <div className="flex items-center gap-4">
@@ -137,8 +137,8 @@ export function InteractiveMasterplanSection({
                   }}
                   className={`text-xs font-mono-tech uppercase tracking-[0.14em] pb-1 border-b-2 transition-colors cursor-pointer ${
                     rowFilter === r
-                      ? 'border-[#1B1D1A] text-[#1B1D1A] font-medium'
-                      : 'border-transparent text-[#5C5B55] hover:text-[#1B1D1A]'
+                      ? 'border-[#8C6849] text-[#F3EFE7] font-medium'
+                      : 'border-transparent text-[#F3EFE7]/55 hover:text-[#F3EFE7]'
                   }`}
                 >
                   {r === 'All' ? 'All (20)' : r}
@@ -146,7 +146,7 @@ export function InteractiveMasterplanSection({
               ))}
             </div>
 
-            <span className="h-4 w-px bg-[#D9D3C7] hidden sm:inline-block" />
+            <span className="h-4 w-px bg-[#F3EFE7]/15 hidden sm:inline-block" />
 
             {/* Status Filter */}
             <button
@@ -156,14 +156,14 @@ export function InteractiveMasterplanSection({
               }
               className={`text-xs font-mono-tech uppercase tracking-[0.14em] pb-1 border-b-2 transition-colors cursor-pointer ${
                 statusFilter === 'Available'
-                  ? 'border-[#4A5D4E] text-[#4A5D4E] font-medium'
-                  : 'border-transparent text-[#5C5B55] hover:text-[#1B1D1A]'
+                  ? 'border-[#8C6849] text-[#E8DFD1] font-medium'
+                  : 'border-transparent text-[#F3EFE7]/55 hover:text-[#F3EFE7]'
               }`}
             >
               Available Only
             </button>
 
-            <span className="h-4 w-px bg-[#D9D3C7] hidden sm:inline-block" />
+            <span className="h-4 w-px bg-[#F3EFE7]/15 hidden sm:inline-block" />
 
             {/* Corner / Mid Filter */}
             <div className="flex items-center gap-4">
@@ -174,8 +174,8 @@ export function InteractiveMasterplanSection({
                   onClick={() => setPositionFilter(pos)}
                   className={`text-xs font-mono-tech uppercase tracking-[0.14em] pb-1 border-b-2 transition-colors cursor-pointer ${
                     positionFilter === pos
-                      ? 'border-[#8C6849] text-[#8C6849] font-medium'
-                      : 'border-transparent text-[#5C5B55] hover:text-[#1B1D1A]'
+                      ? 'border-[#8C6849] text-[#E8DFD1] font-medium'
+                      : 'border-transparent text-[#F3EFE7]/55 hover:text-[#F3EFE7]'
                   }`}
                 >
                   {pos === 'All' ? 'All Plots' : pos}
@@ -187,7 +187,7 @@ export function InteractiveMasterplanSection({
               <button
                 data-testid="filter-reset"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#8C6849] hover:text-[#1B1D1A] cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] font-mono-tech uppercase tracking-[0.14em] text-[#8C6849] hover:text-[#F3EFE7] cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset
@@ -196,7 +196,7 @@ export function InteractiveMasterplanSection({
           </div>
 
           {/* Minimal Legend */}
-          <div className="flex items-center gap-5 text-[11px] font-mono-tech text-[#5C5B55]">
+          <div className="flex items-center gap-5 text-[11px] font-mono-tech text-[#F3EFE7]/65">
             {(['Available', 'Reserved', 'Sold'] as const).map((st) => (
               <span key={st} className="inline-flex items-center gap-1.5">
                 <span className={`w-2 h-2 ${STATUS_COLORS[st].dot}`} />
@@ -420,7 +420,7 @@ export function InteractiveMasterplanSection({
 
         {/* Independent Mobile Selector Strip */}
         <div className="lg:hidden mt-6">
-          <div className="flex items-center justify-between border-b border-[#D9D3C7] pb-2 mb-4">
+          <div className="flex items-center justify-between border-b border-[#F3EFE7]/15 pb-2 mb-4">
             <div className="flex gap-5">
               {(['Row A', 'Row B'] as const).map((r) => (
                 <button
@@ -429,15 +429,15 @@ export function InteractiveMasterplanSection({
                   onClick={() => setMobileRowTab(r)}
                   className={`text-xs font-mono-tech uppercase tracking-[0.16em] pb-1 border-b-2 cursor-pointer ${
                     mobileRowTab === r
-                      ? 'border-[#1B1D1A] text-[#1B1D1A] font-medium'
-                      : 'border-transparent text-[#5C5B55]'
+                      ? 'border-[#8C6849] text-[#F3EFE7] font-medium'
+                      : 'border-transparent text-[#F3EFE7]/55'
                   }`}
                 >
                   {r}
                 </button>
               ))}
             </div>
-            <span className="text-[11px] font-mono-tech text-[#5C5B55]">
+            <span className="text-[11px] font-mono-tech text-[#F3EFE7]/55">
               Swipe →
             </span>
           </div>
@@ -452,8 +452,8 @@ export function InteractiveMasterplanSection({
                   data-testid={`mobile-card-${unit.id}`}
                   className={`snap-start shrink-0 w-56 p-4 border transition-all ${
                     isSelected
-                      ? 'bg-[#1B1D1A] text-[#F3EFE7] border-[#1B1D1A]'
-                      : 'bg-[#E8E3D9]/50 text-[#1B1D1A] border-[#D9D3C7]'
+                      ? 'bg-[#262824] text-[#F3EFE7] border-[#8C6849]'
+                      : 'bg-[#262824]/60 text-[#F3EFE7] border-[#F3EFE7]/15'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -474,7 +474,7 @@ export function InteractiveMasterplanSection({
                       className={`flex-1 py-2 text-[11px] font-mono-tech uppercase tracking-[0.14em] cursor-pointer ${
                         isSelected
                           ? 'bg-[#8C6849] text-[#F3EFE7]'
-                          : 'bg-[#1B1D1A] text-[#F3EFE7]'
+                          : 'bg-[#F3EFE7] text-[#1B1D1A]'
                       }`}
                     >
                       Inspect
@@ -485,7 +485,7 @@ export function InteractiveMasterplanSection({
                       className={`p-2 border cursor-pointer ${
                         isCompared
                           ? 'bg-[#8C6849] border-[#8C6849] text-[#F3EFE7]'
-                          : 'border-[#D9D3C7]'
+                          : 'border-[#F3EFE7]/25'
                       }`}
                     >
                       {isCompared ? (
@@ -503,7 +503,7 @@ export function InteractiveMasterplanSection({
 
         {/* Bottom Instruction + Comparison Trigger */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs font-mono-tech text-[#5C5B55]">
+          <p className="text-xs font-mono-tech text-[#F3EFE7]/60">
             Select any plot (A-01–B-10) to open its residence dossier &amp; pricing request.
           </p>
 
@@ -511,7 +511,7 @@ export function InteractiveMasterplanSection({
             <button
               data-testid="compare-open"
               onClick={onOpenCompareModal}
-              className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#1B1D1A] text-[#F3EFE7] text-xs font-mono-tech uppercase tracking-[0.16em] hover:bg-[#8C6849] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#F3EFE7] text-[#1B1D1A] text-xs font-mono-tech uppercase tracking-[0.16em] hover:bg-[#8C6849] hover:text-[#F3EFE7] transition-colors cursor-pointer"
             >
               <Scale className="w-3.5 h-3.5" />
               <span>Compare ({compareIds.length}/3)</span>

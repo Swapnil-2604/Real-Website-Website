@@ -154,8 +154,8 @@ export function ArchitectureSection({ ready, onEnquire }: ArchitectureSectionPro
       {/* Part 2: Scroll-Merging 3:4 Architectural Diptych */}
       <div
         ref={diptychRef}
-        data-nav-theme="light"
-        className="relative bg-[#F3EFE7] py-20 md:py-32 px-5 md:px-10 xl:pl-20"
+        data-nav-theme="dark"
+        className="relative bg-[#1B1D1A] text-[#F3EFE7] py-20 md:py-32 px-5 md:px-10 xl:pl-20"
       >
         <div className="relative max-w-5xl mx-auto">
           <div
@@ -163,7 +163,7 @@ export function ArchitectureSection({ ready, onEnquire }: ArchitectureSectionPro
             className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start will-change-[gap]"
           >
             <div ref={diptychLeftRef} className="md:mt-16 will-change-transform">
-              <div className="overflow-hidden aspect-[3/4] bg-[#E8E3D9]" data-reveal="clip">
+              <div className="overflow-hidden aspect-[3/4] bg-[#262824]" data-reveal="clip">
                 <div className="w-full h-[112%] -mt-[6%]" data-parallax="12">
                   <SafeImage
                     src="/images/arch-timber-louver-portrait.jpg"
@@ -172,13 +172,13 @@ export function ArchitectureSection({ ready, onEnquire }: ArchitectureSectionPro
                   />
                 </div>
               </div>
-              <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+              <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F3EFE7]/60">
                 01 — Geometric Elevation &amp; Glass Balcony
               </span>
             </div>
 
             <div ref={diptychRightRef} className="will-change-transform">
-              <div className="overflow-hidden aspect-[3/4] bg-[#E8E3D9]" data-reveal="clip-right">
+              <div className="overflow-hidden aspect-[3/4] bg-[#262824]" data-reveal="clip-right">
                 <div className="w-full h-[112%] -mt-[6%]" data-parallax="-10">
                   <SafeImage
                     src="/images/exhibition-courtyard.jpg"
@@ -187,7 +187,7 @@ export function ArchitectureSection({ ready, onEnquire }: ArchitectureSectionPro
                   />
                 </div>
               </div>
-              <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+              <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F3EFE7]/60">
                 02 — Courtyard Threshold &amp; Natural Light
               </span>
             </div>

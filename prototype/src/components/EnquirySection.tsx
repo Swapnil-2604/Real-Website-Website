@@ -62,8 +62,8 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
   return (
     <section
       id="enquiry"
-      data-nav-theme="dark"
-      className="relative bg-[#1B1D1A] text-[#F3EFE7] pt-24 pb-24 md:pt-36 md:pb-32"
+      data-nav-theme="light"
+      className="relative bg-[#E8E3D9] text-[#1B1D1A] pt-24 pb-24 md:pt-36 md:pb-32 border-t border-[#D9D3C7]"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -75,11 +75,11 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
               </span>
               <h2 className="font-serif-display text-5xl sm:text-6xl leading-[0.92] tracking-tight uppercase font-normal">
                 Arrange a <br />
-                <span className="italic normal-case text-[#E8DFD1]">Private Viewing.</span>
+                <span className="italic normal-case text-[#8C6849]">Private Viewing.</span>
               </h2>
             </div>
 
-            <div className="aspect-[16/10] overflow-hidden bg-[#262824]" data-reveal="clip-center">
+            <div className="aspect-[16/10] overflow-hidden bg-[#D9D3C7]" data-reveal="clip-center">
               <div className="w-full h-full" data-reveal="scale-crop">
                 <SafeImage
                   src="/images/enquiry-dusk-pavilion.jpg"
@@ -89,19 +89,19 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
               </div>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#F3EFE7]/15">
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#1B1D1A]/15">
               <a
                 href="#enquiry"
                 onClick={(e) => {
                   e.preventDefault();
                   setIntent('visit');
                 }}
-                className="inline-flex items-center gap-3 pt-4 text-xs font-mono-tech uppercase tracking-[0.18em] text-[#E8DFD1] hover:text-[#8C6849] transition-colors"
+                className="inline-flex items-center gap-3 pt-4 text-xs font-mono-tech uppercase tracking-[0.18em] text-[#1B1D1A] hover:text-[#8C6849] transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-[#8C6849]" />
                 <span>WhatsApp Sales Concierge (Prototype)</span>
               </a>
-              <span className="pt-4 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#F3EFE7]/45">
+              <span className="pt-4 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#5C5B55]">
                 By Appointment Only
               </span>
             </div>
@@ -109,25 +109,25 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
 
           {/* Right: Minimal Hairline Consultation Form */}
           <div className="lg:col-span-7 lg:pt-12" data-reveal="line">
-            <p className="text-sm md:text-base text-[#F3EFE7]/70 leading-relaxed max-w-xl mb-10">
+            <p className="text-sm md:text-base text-[#5C5B55] leading-relaxed max-w-xl mb-10">
               Request unit-specific pricing or schedule a private site walkthrough for Row A
               or Row B. Verified floor plans and specifications are shared upon consultation.
             </p>
 
             {result ? (
-              <div data-testid="enquiry-confirmation" className="py-12 border-t border-b border-[#F3EFE7]/20 space-y-4">
+              <div data-testid="enquiry-confirmation" className="py-12 border-t border-b border-[#1B1D1A]/20 space-y-4">
                 <CheckCircle2 className="w-10 h-10 text-[#4A5D4E]" />
                 <h3 className="font-serif-display text-3xl">
                   {result.delivered ? 'Enquiry Received' : 'Consultation Logged (Prototype)'}
                 </h3>
-                <p className="text-sm text-[#F3EFE7]/75 max-w-md">
-                  Thank you, <span className="text-[#F3EFE7]">{name}</span>.{' '}
+                <p className="text-sm text-[#5C5B55] max-w-md">
+                  Thank you, <span className="text-[#1B1D1A] font-medium">{name}</span>.{' '}
                   {result.message} Reference:{' '}
-                  <span className="font-mono-tech text-[#E8DFD1]">{result.referenceId}</span> ({unit}).
+                  <span className="font-mono-tech text-[#8C6849]">{result.referenceId}</span> ({unit}).
                 </p>
                 <button
                   onClick={() => setResult(null)}
-                  className="text-xs font-mono-tech uppercase tracking-[0.18em] border-b border-[#F3EFE7]/50 pb-1 cursor-pointer"
+                  className="text-xs font-mono-tech uppercase tracking-[0.18em] border-b border-[#1B1D1A]/50 pb-1 cursor-pointer"
                 >
                   Submit Another Request
                 </button>
@@ -145,14 +145,14 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                   onChange={(e) => setWebsite(e.target.value)}
                   className="hidden"
                 />
-                <div className="flex gap-6 border-b border-[#F3EFE7]/15 pb-3">
+                <div className="flex gap-6 border-b border-[#1B1D1A]/15 pb-3">
                   <button
                     type="button"
                     onClick={() => setIntent('visit')}
                     className={`text-xs font-mono-tech uppercase tracking-[0.18em] pb-1 border-b-2 cursor-pointer transition-colors ${
                       intent === 'visit'
-                        ? 'border-[#8C6849] text-[#F3EFE7]'
-                        : 'border-transparent text-[#F3EFE7]/50 hover:text-[#F3EFE7]'
+                        ? 'border-[#8C6849] text-[#1B1D1A]'
+                        : 'border-transparent text-[#5C5B55] hover:text-[#1B1D1A]'
                     }`}
                   >
                     Schedule Site Visit
@@ -162,8 +162,8 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                     onClick={() => setIntent('pricing')}
                     className={`text-xs font-mono-tech uppercase tracking-[0.18em] pb-1 border-b-2 cursor-pointer transition-colors ${
                       intent === 'pricing'
-                        ? 'border-[#8C6849] text-[#F3EFE7]'
-                        : 'border-transparent text-[#F3EFE7]/50 hover:text-[#F3EFE7]'
+                        ? 'border-[#8C6849] text-[#1B1D1A]'
+                        : 'border-transparent text-[#5C5B55] hover:text-[#1B1D1A]'
                     }`}
                   >
                     Request Pricing
@@ -172,7 +172,7 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
-                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#5C5B55] mb-2">
                       Full Name *
                     </label>
                     <input
@@ -186,17 +186,17 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                         if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
                       }}
                       placeholder="Your name"
-                      className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849]"
+                      className="w-full py-3 bg-transparent border-b border-[#1B1D1A]/25 text-sm text-[#1B1D1A] placeholder:text-[#1B1D1A]/35 focus:outline-none focus:border-[#8C6849]"
                     />
                     {errors.name && (
-                      <p role="alert" data-testid="enquiry-error-name" className="mt-1.5 text-xs text-[#E8DFD1]">
+                      <p role="alert" data-testid="enquiry-error-name" className="mt-1.5 text-xs text-[#8C6849]">
                         {errors.name}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#5C5B55] mb-2">
                       Phone / WhatsApp *
                     </label>
                     <input
@@ -210,10 +210,10 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                         if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
                       }}
                       placeholder="+91 98XXX XXXXX"
-                      className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849]"
+                      className="w-full py-3 bg-transparent border-b border-[#1B1D1A]/25 text-sm text-[#1B1D1A] placeholder:text-[#1B1D1A]/35 focus:outline-none focus:border-[#8C6849]"
                     />
                     {errors.phone && (
-                      <p role="alert" data-testid="enquiry-error-phone" className="mt-1.5 text-xs text-[#E8DFD1]">
+                      <p role="alert" data-testid="enquiry-error-phone" className="mt-1.5 text-xs text-[#8C6849]">
                         {errors.phone}
                       </p>
                     )}
@@ -222,7 +222,7 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
-                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#5C5B55] mb-2">
                       Email Address
                     </label>
                     <input
@@ -235,24 +235,24 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                         if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
                       }}
                       placeholder="name@example.com"
-                      className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849]"
+                      className="w-full py-3 bg-transparent border-b border-[#1B1D1A]/25 text-sm text-[#1B1D1A] placeholder:text-[#1B1D1A]/35 focus:outline-none focus:border-[#8C6849]"
                     />
                     {errors.email && (
-                      <p role="alert" data-testid="enquiry-error-email" className="mt-1.5 text-xs text-[#E8DFD1]">
+                      <p role="alert" data-testid="enquiry-error-email" className="mt-1.5 text-xs text-[#8C6849]">
                         {errors.email}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#5C5B55] mb-2">
                       Residence Preference
                     </label>
                     <select
                       data-testid="enquiry-unit-select"
                       value={unit}
                       onChange={(e) => setUnit(e.target.value)}
-                      className="w-full py-3 bg-[#1B1D1A] border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] focus:outline-none focus:border-[#8C6849]"
+                      className="w-full py-3 bg-[#E8E3D9] border-b border-[#1B1D1A]/25 text-sm text-[#1B1D1A] focus:outline-none focus:border-[#8C6849]"
                     >
                       <option value="Any Available Residence">
                         Any Available Residence
@@ -269,7 +269,7 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                 </div>
 
                 <div>
-                  <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 mb-2">
+                  <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#5C5B55] mb-2">
                     Enquiry Message
                   </label>
                   <textarea
@@ -278,12 +278,12 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share your preferred timing or questions..."
-                    className="w-full py-3 bg-transparent border-b border-[#F3EFE7]/25 text-sm text-[#F3EFE7] placeholder:text-[#F3EFE7]/30 focus:outline-none focus:border-[#8C6849] resize-none"
+                    className="w-full py-3 bg-transparent border-b border-[#1B1D1A]/25 text-sm text-[#1B1D1A] placeholder:text-[#1B1D1A]/35 focus:outline-none focus:border-[#8C6849] resize-none"
                   />
                 </div>
 
                 <div>
-                  <label className="flex items-start gap-3 cursor-pointer text-xs text-[#F3EFE7]/75 leading-relaxed">
+                  <label className="flex items-start gap-3 cursor-pointer text-xs text-[#5C5B55] leading-relaxed">
                     <input
                       data-testid="enquiry-consent"
                       type="checkbox"
@@ -301,14 +301,14 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                     </span>
                   </label>
                   {errors.consent && (
-                    <p role="alert" data-testid="enquiry-error-consent" className="mt-1.5 text-xs text-[#E8DFD1]">
+                    <p role="alert" data-testid="enquiry-error-consent" className="mt-1.5 text-xs text-[#8C6849]">
                       {errors.consent}
                     </p>
                   )}
                 </div>
 
                 {submitError && (
-                  <p role="alert" className="text-xs text-[#E8DFD1]">
+                  <p role="alert" className="text-xs text-[#8C6849]">
                     {submitError}
                   </p>
                 )}
@@ -317,7 +317,7 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
                   data-testid="enquiry-submit"
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#F3EFE7] text-[#1B1D1A] text-xs font-mono-tech uppercase tracking-[0.18em] hover:bg-[#8C6849] hover:text-[#F3EFE7] transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#1B1D1A] text-[#F3EFE7] text-xs font-mono-tech uppercase tracking-[0.18em] hover:bg-[#8C6849] hover:text-[#F3EFE7] transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <span>
                     {intent === 'pricing'
@@ -332,14 +332,14 @@ export function EnquirySection({ preferredUnitId }: EnquirySectionProps) {
         </div>
 
         {/* SECTION 10 — FINAL BRAND EXPERIENCE */}
-        <div className="mt-28 md:mt-36 pt-16 border-t border-[#F3EFE7]/15 text-center" data-reveal="line">
+        <div className="mt-28 md:mt-36 pt-16 border-t border-[#1B1D1A]/15 text-center" data-reveal="line">
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.3em] text-[#8C6849] block mb-4">
             11 / A Place To Return To
           </span>
           <h3 className="font-serif-display text-5xl sm:text-7xl md:text-[6.5rem] leading-[0.88] tracking-[-0.03em] uppercase font-normal">
-            Monolith <span className="italic normal-case text-[#E8DFD1]">&amp; Courtyard</span>
+            Monolith <span className="italic normal-case text-[#8C6849]">&amp; Courtyard</span>
           </h3>
-          <p className="mt-6 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#F3EFE7]/55">
+          <p className="mt-6 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#5C5B55]">
             20 Contemporary Duplex Row Houses · Row A (A-01–A-10) &amp; Row B (B-01–B-10)
           </p>
         </div>

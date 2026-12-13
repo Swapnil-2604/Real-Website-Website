@@ -97,17 +97,17 @@ export function GallerySection() {
   return (
     <section
       id="gallery"
-      data-nav-theme="light"
-      className="relative bg-[#E8E3D9] text-[#1B1D1A] py-24 md:py-36 border-t border-[#D9D3C7]"
+      data-nav-theme="dark"
+      className="relative bg-[#1B1D1A] text-[#F3EFE7] py-24 md:py-36 border-t border-[#F3EFE7]/10"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:pl-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9D3C7] pb-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#F3EFE7]/15 pb-6 mb-14">
           <div>
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#8C6849] block mb-2">
               09 / Gallery
             </span>
             <h2 className="font-serif-display text-4xl md:text-6xl tracking-tight uppercase font-normal">
-              Architectural <span className="italic normal-case text-[#8C6849]">Folio.</span>
+              Architectural <span className="italic normal-case text-[#E8DFD1]">Folio.</span>
             </h2>
           </div>
 
@@ -122,8 +122,8 @@ export function GallerySection() {
                 }}
                 className={`text-xs font-mono-tech uppercase tracking-[0.16em] pb-1 border-b-2 transition-colors cursor-pointer ${
                   filter === cat
-                    ? 'border-[#1B1D1A] text-[#1B1D1A]'
-                    : 'border-transparent text-[#5C5B55] hover:text-[#1B1D1A]'
+                    ? 'border-[#8C6849] text-[#F3EFE7]'
+                    : 'border-transparent text-[#F3EFE7]/55 hover:text-[#F3EFE7]'
                 }`}
               >
                 {cat}
@@ -141,7 +141,7 @@ export function GallerySection() {
               onClick={() => setLightboxIdx(idx)}
               className={`${item.span} group text-left cursor-pointer`}
             >
-              <div className={`w-full overflow-hidden bg-[#E8E3D9] ${item.aspect}`} data-reveal="clip">
+              <div className={`w-full overflow-hidden bg-[#262824] ${item.aspect}`} data-reveal="clip">
                 <SafeImage
                   src={item.image}
                   alt={item.title}
@@ -149,11 +149,11 @@ export function GallerySection() {
                 />
               </div>
 
-              <div className="mt-3.5 flex items-baseline justify-between gap-4 border-b border-[#D9D3C7] pb-2.5">
-                <p className="font-serif-display text-xl md:text-2xl text-[#1B1D1A] group-hover:text-[#8C6849] transition-colors">
+              <div className="mt-3.5 flex items-baseline justify-between gap-4 border-b border-[#F3EFE7]/15 pb-2.5">
+                <p className="font-serif-display text-xl md:text-2xl text-[#F3EFE7] group-hover:text-[#8C6849] transition-colors">
                   {item.title}
                 </p>
-                <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#5C5B55] shrink-0">
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#F3EFE7]/55 shrink-0">
                   {item.num} · {item.category}
                 </span>
               </div>
