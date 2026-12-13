@@ -16,6 +16,11 @@ export function ArchitectureSection({ ready, onEnquire }: ArchitectureSectionPro
   const circleMaskRef = useRef<HTMLDivElement>(null);
   const circleImgRef = useRef<HTMLDivElement>(null);
   const circleTitleRef = useRef<HTMLDivElement>(null);
+  const diptychRef = useRef<HTMLDivElement>(null);
+  const diptychGridRef = useRef<HTMLDivElement>(null);
+  const diptychLeftRef = useRef<HTMLDivElement>(null);
+  const diptychRightRef = useRef<HTMLDivElement>(null);
+  const diptychCaptionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!ready || prefersReducedMotion()) return;
@@ -56,6 +61,52 @@ export function ArchitectureSection({ ready, onEnquire }: ArchitectureSectionPro
         );
     }, circleStageRef);
 
+    return () => ctx.revert();
+  }, [ready]);
+
+  useEffect(() => {
+    if (!ready || prefersReducedMotion()) return;
+    const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+    if (!isDesktop || !diptychRef.current || !diptychGridRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: diptychRef.current,
+          start: 'top 78%',
+          end: 'bottom 38%',
+          scrub: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      tl.fromTo(
+        diptychLeftRef.current,
+        { yPercent: -7 },
+        { yPercent: 0, ease: 'none', duration: 1 },
+        0
+      )
+        .fromTo(
+          diptychRightRef.current,
+          { yPercent: 7 },
+          { yPercent: 0, ease: 'none', duration: 1 },
+          0
+        )
+        .fromTo(
+          diptychGridRef.current,
+          { gap: '3rem' },
+          { gap: '0.5rem', ease: 'none', duration: 1 },
+          0
+        )
+        .fromTo(
+          diptychCaptionRef.current,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, ease: 'power2.out', duration: 0.45 },
+          0.45
+        );
+    }, diptychRef);
+
+    ScrollTrigger.refresh();
     return () => ctx.revert();
   }, [ready]);
 
@@ -100,40 +151,60 @@ export function ArchitectureSection({ ready, onEnquire }: ArchitectureSectionPro
         </div>
       </div>
 
-      {/* Part 2: ERA-Faithful Side-by-Side Vertically-Offset 3:4 Diptych */}
+      {/* Part 2: Scroll-Merging 3:4 Architectural Diptych */}
       <div
+        ref={diptychRef}
         data-nav-theme="light"
-        className="bg-[#F3EFE7] py-20 md:py-32 px-5 md:px-10"
+        className="relative bg-[#F3EFE7] py-20 md:py-32 px-5 md:px-10 xl:pl-20"
       >
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
-          <div className="md:mt-16">
-            <div className="overflow-hidden aspect-[3/4] bg-[#E8E3D9]" data-reveal="clip">
-              <div className="w-full h-[112%] -mt-[6%]" data-parallax="12">
-                <SafeImage
-                  src="/images/arch-timber-louver-portrait.jpg"
-                  alt="Vertical teak timber louver screens meeting textured natural stone cladding"
-                  className="w-full h-full object-cover"
-                />
+        <div className="relative max-w-5xl mx-auto">
+          <div
+            ref={diptychGridRef}
+            className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start will-change-[gap]"
+          >
+            <div ref={diptychLeftRef} className="md:mt-16 will-change-transform">
+              <div className="overflow-hidden aspect-[3/4] bg-[#E8E3D9]" data-reveal="clip">
+                <div className="w-full h-[112%] -mt-[6%]" data-parallax="12">
+                  <SafeImage
+                    src="/images/arch-timber-louver-portrait.jpg"
+                    alt="Vertical teak timber louver screens meeting textured natural stone cladding"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
+              <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+                01 — Geometric Elevation &amp; Glass Balcony
+              </span>
             </div>
-            <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
-              01 — Geometric Elevation &amp; Glass Balcony
-            </span>
+
+            <div ref={diptychRightRef} className="will-change-transform">
+              <div className="overflow-hidden aspect-[3/4] bg-[#E8E3D9]" data-reveal="clip-right">
+                <div className="w-full h-[112%] -mt-[6%]" data-parallax="-10">
+                  <SafeImage
+                    src="/images/exhibition-courtyard.jpg"
+                    alt="Private courtyard garden viewed through timber-framed glass doors"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
+                02 — Courtyard Threshold &amp; Natural Light
+              </span>
+            </div>
           </div>
 
-          <div>
-            <div className="overflow-hidden aspect-[3/4] bg-[#E8E3D9]" data-reveal="clip-right">
-              <div className="w-full h-[112%] -mt-[6%]" data-parallax="-10">
-                <SafeImage
-                  src="/images/exhibition-courtyard.jpg"
-                  alt="Private courtyard garden viewed through timber-framed glass doors"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-            <span className="mt-3 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#5C5B55]">
-              02 — Courtyard Threshold &amp; Natural Light
+          <div
+            ref={diptychCaptionRef}
+            data-testid="diptych-caption"
+            className="mt-8 lg:mt-0 lg:absolute lg:left-6 lg:bottom-10 z-20 bg-[#1B1D1A]/80 backdrop-blur-md text-[#F3EFE7] border border-[#F3EFE7]/15 p-6 md:p-8 max-w-md lg:opacity-0"
+          >
+            <span className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-[#D6B899] block mb-2">
+              Material &amp; Threshold
             </span>
+            <p className="text-sm text-[#F3EFE7]/90 leading-relaxed">
+              Natural stone cladding, warm teak timber louvers, and frameless glass balcony
+              railings framing private courtyard living.
+            </p>
           </div>
         </div>
       </div>

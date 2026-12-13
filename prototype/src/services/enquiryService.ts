@@ -5,6 +5,7 @@ export interface EnquiryPayload {
   phone: string;
   email: string;
   message: string;
+  consent: boolean;
   /** Honeypot field for bot/spam filtering — must remain empty */
   website?: string;
 }
@@ -13,6 +14,7 @@ export interface EnquiryValidationErrors {
   name?: string;
   phone?: string;
   email?: string;
+  consent?: string;
 }
 
 export interface EnquirySubmissionResult {
@@ -44,13 +46,18 @@ export function validateEnquiry(payload: EnquiryPayload): EnquiryValidationError
     }
   }
 
+  if (!payload.consent) {
+    errors.consent = 'Please confirm consent to be contacted regarding your enquiry.';
+  }
+
   return errors;
 }
 
 /**
  * Production-ready enquiry integration boundary.
  * - Never exposes API secrets in VITE_* variables.
- * - Enforces honeypot spam check, client rate-limit cooldown, and 10s timeout.
+ * - Never stores PII in localStorage.
+ * - Enforces consent, honeypot spam check, client rate-limit cooldown, and 10s timeout.
  * - Operates in explicit prototype mode until VITE_ENQUIRY_ENDPOINT is configured.
  */
 export async function submitEnquiry(payload: EnquiryPayload): Promise<EnquirySubmissionResult> {
@@ -90,6 +97,9 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<EnquirySub
         phone: payload.phone.trim(),
         email: payload.email.trim(),
         message: payload.message.trim(),
+        consent: payload.consent,
+        submittedAt: new Date(now).toISOString(),
+        source: 'monolith-courtyard-web',
       }),
       signal: controller.signal,
     });
